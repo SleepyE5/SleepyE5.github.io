@@ -236,6 +236,7 @@ html.js .reveal.in .plates .plate:nth-child(5){transition-delay:.4s}
   <nav class="tb-nav" aria-label="sections">
     <a href="#01">01 Fablerift</a><a href="#02">02 linkcheck</a>
     <a href="#03">03 tinysite</a><a href="#04">04 three more</a>
+    <a href="#05">05 time-money</a>
     <a href="#small">Smaller things</a>
   </nav>
   <a class="tb-play" href="https://play.fablerift.net/">play fablerift</a>
@@ -264,6 +265,7 @@ html.js .reveal.in .plates .plate:nth-child(5){transition-delay:.4s}
         <a href="#02"><span class="n">02</span>linkcheck</a>
         <a href="#03"><span class="n">03</span>tinysite</a>
         <a href="#04"><span class="n">04</span>three more</a>
+        <a href="#05"><span class="n">05</span>time-money</a>
         <a href="#small"><span class="n">—</span>smaller things</a>
       </nav>
     </div>
@@ -496,6 +498,68 @@ pr-guard: tests 68 · pass 68 · fail 0</div>
           <a href="https://github.com/SleepyE5/uptime">uptime →</a>
           <a href="https://github.com/SleepyE5/pr-guard">pr-guard →</a>
           <a href="https://github.com/SleepyE5/slidelimit">slidelimit →</a>
+        </div>
+      </div>
+    </div>
+    <div class="row tools reveal" id="05">
+      <div class="num">05</div>
+      <div>
+        <h3><b>time-money</b> — a browser extension that prices things in hours of your life</h3>
+        <p class="meta">javascript · manifest v3 · zero dependencies · MIT<br><i>12 commits · 12 tests · a live demo that needs no install</i></p>
+        <div class="body">
+          <div>
+            <p>The idea is not mine and the app is small. You put in your hourly wage and a tax rate,
+              and every price on the page gets a badge next to it saying what it costs in worked time.
+              <span class="mono">$449</span> at <span class="mono">$20</span> an hour is not a number, it is
+              2.8 days of sitting at a desk. A checkout is the one place where nobody does that
+              conversion, so I made the page do it.</p>
+            <p>The parsing is where a wrong answer stays invisible. <span class="mono">15% off</span>,
+              <span class="mono">version 2.1.0</span>, <span class="mono">512 GB</span>,
+              <span class="mono">rated 4.8</span>, <span class="mono">roasted 2026.11</span> and
+              <span class="mono">555-0142</span> all contain a number and none of them is a price, so a
+              currency symbol or code has to be present before anything gets a badge. That rule is also
+              the honest cost of the thing: a bare <span class="mono">29.99</span> in a layout that puts
+              the <span class="mono">$</span> in a sibling element is missed. Both
+              <span class="mono">1,299.00</span> and <span class="mono">1.299,00</span> read as one
+              thousand two hundred and ninety nine, because the last separator wins, which is the only
+              way to be consistent without knowing the shop's locale.</p>
+            <p>All of that lives in <span class="mono">core.js</span> with no DOM and no Chrome call in
+              it, so <span class="mono">node --test</span> can cover the arithmetic and the refusals, and
+              <span class="mono">content.js</span> is left with only the walking and the inserting. It
+              does not convert currencies: <span class="mono">899 kr</span> gets divided by a wage in
+              dollars and the answer is wrong by whatever the rate is. I left that out rather than hang
+              the headline number off a third-party FX feed, and the badge keeps the original price in its
+              tooltip so you can see what went in.</p>
+            <p>The icons are rendered by a script that writes PNG bytes with zlib, because the extension
+              has no build step and I did not want to add one just to make a picture. The 16px version is
+              drawn separately rather than scaled down, since the tick marks and the angled hands turn to
+              mud at that size.</p>
+          </div>
+          <div class="plates">
+            <div class="aside">
+              <span class="h">the version that hung the tab</span>
+              Annotating a page changes the page, which is exactly what a
+              <span class="mono">MutationObserver</span> is watching for. The first version scanned its
+              own output and spun, and the tab went dead before I had anything to look at. Three things
+              hold it now: the nodes a sweep creates go into a <span class="mono">WeakSet</span> so they
+              are never candidates again; the observer's records are drained with
+              <span class="mono">takeRecords()</span> after each write, because the callback runs on a
+              microtask and a flag alone does not hold; and in replace mode the original price is kept on
+              the badge in <span class="mono">data-tm-src</span>, so switching modes restores the page's
+              own text instead of stacking badges on top of each other.
+            </div>
+          </div>
+        </div>
+        <div class="clip"><span class="h">the demo page, $20/hr over an 8-hour day</span>$449.00        2.8 workdays
+EUR 1,299.00   8.1 workdays
+899 kr         5.6 workdays
+£12.99         39 min
+$18.50         56 min
+$129.00        6h 27m<span class="h" style="margin-top:10px">what it left alone</span>15% off  ·  version 2.1.0  ·  512 GB  ·  rated 4.8  ·  2,314 readers  ·  roasted 2026.11  ·  555-0142</div>
+        <div class="entry" style="margin-top:18px">
+          <a href="https://github.com/SleepyE5/time-money">github.com/SleepyE5/time-money →</a>
+          <a href="https://sleepye5.github.io/time-money/">the demo</a>
+          <a href="https://github.com/SleepyE5/time-money/blob/main/README.md">what it does not do</a>
         </div>
       </div>
     </div>
