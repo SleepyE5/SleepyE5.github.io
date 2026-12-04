@@ -236,7 +236,7 @@ html.js .reveal.in .plates .plate:nth-child(5){transition-delay:.4s}
   <nav class="tb-nav" aria-label="sections">
     <a href="#01">01 Fablerift</a><a href="#02">02 linkcheck</a>
     <a href="#03">03 tinysite</a><a href="#04">04 three more</a>
-    <a href="#05">05 time-money</a>
+    <a href="#05">05 time-money</a><a href="#06">06 momentum-kit</a>
     <a href="#small">Smaller things</a>
   </nav>
   <a class="tb-play" href="https://play.fablerift.net/">play fablerift</a>
@@ -248,11 +248,12 @@ html.js .reveal.in .plates .plate:nth-child(5){transition-delay:.4s}
     <h1><b>Enrico</b> Sgiarovello</h1>
     <div class="line">
       <span class="job">solo developer · c# / .net · unity</span>
-      <span class="upd mono">updated 18 nov 2026</span>
+      <span class="upd mono">updated 4 dec 2026</span>
     </div>
     <div class="status">
       <span class="k">status</span>
-      <p>Open to game-dev or c#/.NET roles, and to contract work on someone else's
+      <p>Studying game design and production at Griffith Film School in Brisbane. Open to
+        game-dev or c#/.NET roles alongside that, and to contract work on someone else's
         project. Fablerift always needs testers.</p>
     </div>
     <div class="mast-body">
@@ -266,13 +267,14 @@ html.js .reveal.in .plates .plate:nth-child(5){transition-delay:.4s}
         <a href="#03"><span class="n">03</span>tinysite</a>
         <a href="#04"><span class="n">04</span>three more</a>
         <a href="#05"><span class="n">05</span>time-money</a>
+        <a href="#06"><span class="n">06</span>momentum-kit</a>
         <a href="#small"><span class="n">—</span>smaller things</a>
       </nav>
     </div>
     <dl class="rail">
-      <div><dt>v1.5.3</dt><dd>released 17 nov 2026</dd></div>
-      <div><dt>450</dt><dd>commits, all mine</dd></div>
-      <div><dt>243</dt><dd>hand-written rooms</dd></div>
+      <div><dt>v1.8.3</dt><dd>released 3 dec 2026</dd></div>
+      <div><dt>695</dt><dd>commits, all mine</dd></div>
+      <div><dt>247</dt><dd>hand-written rooms</dd></div>
       <div><dt>10</dt><dd>regions to walk</dd></div>
     </dl>
     <div class="entry">
@@ -292,11 +294,11 @@ html.js .reveal.in .plates .plate:nth-child(5){transition-delay:.4s}
       <div class="num">01</div>
       <div>
         <h3><b>Fablerift</b> — text RPG, browser + Telnet + SSH</h3>
-        <p class="meta">C# · net9.0 · MIT<br><i>v1.5.3, released 17 nov 2026</i> · 450 commits, all mine</p>
+        <p class="meta">C# · net9.0 · all rights reserved<br><i>v1.8.3, released 3 dec 2026</i> · 695 commits, all mine</p>
         <div class="body">
           <div>
             <p>A MUD, written from the socket up. Players type commands and walk a world that ten of
-              us would call big: <strong>243 hand-written rooms across ten regions</strong>, forest,
+              us would call big: <strong>247 hand-written rooms across ten regions</strong>, forest,
               coast, desert and frozen peak, with night and weather changing what is in them. Gathering,
               crafting, cooking, trading with whoever is standing nearby, dungeons with a party, and a
               five-chapter story that actually ends.</p>
@@ -563,6 +565,40 @@ $129.00        6h 27m<span class="h" style="margin-top:10px">what it left alone<
         </div>
       </div>
     </div>
+    <div class="row tools reveal" id="06">
+      <div class="num">06</div>
+      <div>
+        <h3><b>momentum-kit</b> — character movement for Unity 6, Unreal 5 and Godot 4</h3>
+        <p class="meta">c# · c++ · gdscript · zero dependencies · MIT<br><i>platformer, first person, third person and top-down · a 2D demo in the browser</i></p>
+        <div class="body">
+          <div>
+            <p>Movement is the part of a game that has to feel right before anything else is worth
+              testing, so this is that part on its own. Put a motor on a body, press Play, then change
+              the numbers until it feels right for your game.</p>
+            <p>The platformer motors have coyote time, jump buffering, variable jump height, apex hang,
+              air jumps, corner correction, wall slide, wall jump and a dash. They run the same fixed-step
+              simulation in all three engines, so a jump tuned in Unity lands at the same height in Godot
+              and Unreal. The first person, third person and top-down motors are simpler and share one
+              small maths file per engine.</p>
+            <p>Jumps, landings, wall jumps, dashes and state changes are all events, so sound and
+              animation hook in without touching the motor. Keyboard, mouse and gamepad work out of the
+              box, or you switch the built-in input off and drive it from code.</p>
+          </div>
+          <div class="plates">
+            <div class="aside">
+              <span class="h">what it is not</span>
+              No art, no animation, no level. It moves a collider and tells you what happened. The 2D
+              motors exist for Unity and Godot only; Unreal gets the 3D ones. Nothing is networked, and
+              it has not been tried with a physical gamepad yet. The README lists the rest.
+            </div>
+          </div>
+        </div>
+        <div class="entry" style="margin-top:18px">
+          <a href="https://github.com/SleepyE5/momentum-kit">github.com/SleepyE5/momentum-kit →</a>
+          <a href="https://sleepye5.github.io/momentum-kit/">try the 2D platformer</a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="small" class="reveal">
@@ -584,8 +620,8 @@ $129.00        6h 27m<span class="h" style="margin-top:10px">what it left alone<
       <div>
         <dl class="facts">
           <dt>daily</dt><dd>C#, .NET 9 and 10</dd>
-          <dt>open source</dt><dd>five repos, four with zero dependencies, CI on each</dd>
-          <dt>engine</dt><dd>Unity</dd>
+          <dt>open source</dt><dd>seven repos, most with zero dependencies</dd>
+          <dt>engines</dt><dd>Unity, plus Godot and Unreal for momentum-kit</dd>
           <dt>shaders</dt><dd>ShaderLab / URP</dd>
           <dt>editor</dt><dd>Rider</dd>
           <dt>releases</dt><dd>GitHub Actions</dd>
