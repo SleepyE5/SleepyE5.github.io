@@ -456,11 +456,9 @@ tinysite: 2 problems in the source; nothing was published.</div>
                 itself a hundred times overnight is an outage you will have muted by morning — and it
                 speaks immediately when the failure <i>changes</i>. 26 commits, 110 tests, and the three
                 targets it is pointed at are this site, its own HTTP-to-HTTPS upgrade, and GitHub's
-                status API. One thing it does not do yet: <b>the cron has never fired here.</b> GitHub
-                leaves <span class="mono">next_run_at</span> null on this account's only schedule while
-                reporting the workflow active, and a push, a disable/enable pair and a rename that
-                created a fresh workflow entity all failed to change that — so every committed run in
-                that repository came from a manual dispatch. The README says the same thing before it
+                status API. One thing to know: <b>the cron is slow.</b> GitHub queued nothing for the first
+                two weeks, and since 18 November it has run only one to four times a day against a
+                five-minute schedule. I do not know what changed. The README says so before it
                 shows you the table.</li>
               <li><a href="https://github.com/SleepyE5/pr-guard"><b>pr-guard</b></a> — a GitHub Action
                 with three checkable rules: source changed with no test changed, a file over the line
