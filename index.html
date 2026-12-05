@@ -257,9 +257,9 @@ html.js .reveal.in .plates .plate:nth-child(5){transition-delay:.4s}
         project. Fablerift always needs testers.</p>
     </div>
     <div class="mast-body">
-      <p class="pitch">I write the server, the clients, the launcher and the installer, then put a
-        download page at the end of it. <em>Fablerift</em> is the proof: a MUD you can start playing in
-        about a minute, in a browser, on the same world the Telnet players are standing in.</p>
+      <p class="pitch">I write all of it myself: the server, the clients, the launcher, the installer and the
+        download page. <em>Fablerift</em> is what that adds up to. It's a MUD you can start playing in a
+        browser in about a minute, and the browser players share a world with the Telnet players.</p>
       <nav class="index" aria-label="contents">
         <span class="h">contents</span>
         <a href="#01"><span class="n">01</span>Fablerift</a>
@@ -297,23 +297,21 @@ html.js .reveal.in .plates .plate:nth-child(5){transition-delay:.4s}
         <p class="meta">C# · net9.0 · all rights reserved<br><i>v1.8.3, released 3 dec 2026</i> · 695 commits, all mine</p>
         <div class="body">
           <div>
-            <p>A MUD, written from the socket up. Players type commands and walk a world that ten of
-              us would call big: <strong>247 hand-written rooms across ten regions</strong>, forest,
-              coast, desert and frozen peak, with night and weather changing what is in them. Gathering,
-              crafting, cooking, trading with whoever is standing nearby, dungeons with a party, and a
-              five-chapter story that actually ends.</p>
-            <p>The part I am proudest of is not the game. It is that a Windows player, a Linux player and
-              someone on a Mac with an ARM chip all get the same experience without hunting for a build:
-              an MSI that needs no administrator password, an AppImage you chmod and run, a macOS bundle,
-              every archive with a SHA-256 beside it. The launcher reads the latest GitHub release, asks
-              before it installs, and keeps the two previous versions next to the new one so a bad update
-              is a two-click rollback rather than a support thread.</p>
-            <p>Server owners get an embedded web admin panel and a hosting kit, because a MUD you cannot
-              run yourself is only a game I own.</p>
+            <p>A MUD written from the socket up. You type commands and walk around
+              <strong>247 hand-written rooms across ten regions</strong>: forest, coast, desert and frozen
+              peak. Night and weather change what's in them. You can gather, craft, cook, trade with the
+              player next to you, run dungeons in a party, and finish a five-chapter story.</p>
+            <p>The part I'm proudest of is the install. Windows, Linux and Apple silicon Mac players each get
+              a proper download: an MSI that doesn't need an admin password, an AppImage you chmod and run,
+              a macOS bundle, and a SHA-256 next to every archive. The launcher checks the latest GitHub
+              release, asks before it installs, and keeps the two previous versions so a bad update can be
+              rolled back.</p>
+            <p>Server owners get a web admin panel built into the server and a hosting kit, so you can run
+              your own.</p>
             <div class="aside" style="margin-top:16px">
               <span class="h">why the browser client is the real one</span>
-              It is not a demo or a lite build. Browser players and Telnet players talk to the same server
-              process and meet in the same rooms — <span class="mono">mud.fablerift.net:4000</span>, or
+              It's not a demo or a lite build. Browser and Telnet players connect to the same server process and
+              meet in the same rooms. <span class="mono">mud.fablerift.net:4000</span>, or
               <span class="mono">:4443</span> with TLS, is the same world as the play link.
             </div>
           </div>
@@ -330,7 +328,7 @@ html.js .reveal.in .plates .plate:nth-child(5){transition-delay:.4s}
           <a href="https://github.com/SleepyE5/Fablerift-releases/releases/latest">downloads</a>
           <a href="https://discord.gg/ecq88z7H9A">discord</a>
         </div>
-        <p class="meta" style="margin-top:14px">source repo is still private while the game is live — the release page, the update feed and the server list are not. ask and I will walk you through the code.</p>
+        <p class="meta" style="margin-top:14px">the source repo is private while the game is live. The release page, update feed and server list are public. Ask and I'll walk you through the code.</p>
       </div>
     </div>
     <div class="row tools reveal" id="02">
@@ -340,30 +338,28 @@ html.js .reveal.in .plates .plate:nth-child(5){transition-delay:.4s}
         <p class="meta">node 20+ · zero dependencies · MIT<br><i>12 commits · 86 tests · CI on three node versions</i></p>
         <div class="body">
           <div>
-            <p>Every project here has a README, and READMEs rot: a file gets renamed, a heading gets
-              retitled, an image moves, and the link stays behind looking fine in the editor. This
-              resolves the links in a tree against the filesystem — paths, root-relative paths,
-              <span class="mono">#anchors</span> into other files, reference definitions, raw
-              <span class="mono">&lt;img&gt;</span> tags — and reports the ones that miss.</p>
-            <p>The hard part is not detection, it is restraint. A link inside a fenced code block is
-              documentation of a syntax, not a promise that the file exists. A bare
-              <span class="mono">[sic]</span> in prose is not a broken reference. A dead definition in a
-              README footer is one mistake, not one per mention. <span class="mono">mailto:</span> is not
-              a file. Every one of those rules exists because the alternative is a checker that produces
-              errors nobody can fix, and people switch those off.</p>
-            <p>External URLs are only asked about when you pass <span class="mono">--external</span>, and
-              even then only <span class="mono">404</span>, <span class="mono">410</span> and
-              <span class="mono">451</span> are called broken. A 403 or a rate limit is reported as
-              <i>unreachable</i> and counted in its own sentence, because a link checker that cries wolf
-              about live sites gets deleted from the workflow within a week.</p>
+            <p>READMEs go stale. A file gets renamed, a heading changes, an image moves, and the link still
+              looks fine in the editor. linkcheck resolves the links in a tree against the filesystem and
+              reports the ones that miss: paths, root-relative paths,
+              <span class="mono">#anchors</span> into other files, reference definitions and raw
+              <span class="mono">&lt;img&gt;</span> tags.</p>
+            <p>Most of the work was deciding what not to report. A link inside a fenced code block is an
+              example of syntax, not a real reference. A bare <span class="mono">[sic]</span> in prose
+              isn't a link. A dead definition in a README footer counts once, not once per mention, and
+              <span class="mono">mailto:</span> isn't a file. Without those rules it reports errors nobody
+              can fix, and people turn it off.</p>
+            <p>External URLs are only checked with <span class="mono">--external</span>, and only
+              <span class="mono">404</span>, <span class="mono">410</span> and
+              <span class="mono">451</span> count as broken. A 403 or a rate limit is reported separately
+              as <i>unreachable</i>, since that usually means the site is fine.</p>
           </div>
           <div class="plates">
             <div class="aside">
               <span class="h">the bug that mattered</span>
-              Installed from the tarball it ran silently and exited 0, because the entry-point check
-              compared a symlink path lexically — a broken install looked like a clean bill of health,
-              which is the worst thing a tool whose entire job is telling you something can do. Found by
-              installing it, which no test did. There is a test now.
+              Installed from the tarball it ran silently and exited 0. The entry-point check compared a
+              symlink path as a string, so a broken install looked like a clean run, which is the worst
+              result for a tool that exists to report problems. No test caught it. I found it by
+              installing the thing. There's a test now.
             </div>
           </div>
         </div>
@@ -391,29 +387,28 @@ html.js .reveal.in .plates .plate:nth-child(5){transition-delay:.4s}
         <p class="meta">c# · net10.0 global tool · MIT<br><i>15 commits · 284 tests · no packages at all</i></p>
         <div class="body">
           <div>
-            <p>Markdown plus one HTML template in; a site with pages, an archive, tag pages and an RSS
-              feed out. The Markdown converter is hand-written — 820 lines, no dependencies — which is
-              most of the reason the project exists: I wanted to know exactly what happens to a fenced
-              code block that contains a closing fence.</p>
-            <p>A file named <span class="mono">2026-01-01-hello.md</span> is a post, so it joins the
-              archive and the feed; without the date prefix it is a page. One layout with
-              <span class="mono">{{placeholders}}</span> covers the rest, and a placeholder is
-              HTML-escaped unless the builder registered it as raw, so an author's
-              <span class="mono">&lt;script&gt;</span> in a title arrives as text in the
-              <span class="mono">&lt;head&gt;</span> while the converted body keeps its
-              <span class="mono">&lt;strong&gt;</span>.</p>
-            <p>Builds are byte-reproducible: sorted enumeration, LF newlines, UTF-8 without BOM, and no
-              <span class="mono">lastBuildDate</span> in the feed, because a value taken from the clock
-              makes every build differ and turns every diff into a lie about content. A test builds the
-              same source twice, sleeps a second between runs, and compares every byte.</p>
+            <p>Markdown and one HTML template go in; pages, an archive, tag pages and an RSS feed come out.
+              The Markdown converter is hand-written, 820 lines with no dependencies, which is most of why
+              the project exists. I wanted to know exactly what happens to a fenced code block that
+              contains a closing fence.</p>
+            <p>A file named <span class="mono">2026-01-01-hello.md</span> is a post and goes into the archive
+              and the feed; without the date prefix it's a page. One layout with
+              <span class="mono">{{placeholders}}</span> does the rest. Placeholders are HTML-escaped
+              unless the builder registers them as raw, so a <span class="mono">&lt;script&gt;</span> in a
+              post title shows up as text in the <span class="mono">&lt;head&gt;</span> while the converted
+              body keeps its <span class="mono">&lt;strong&gt;</span>.</p>
+            <p>Builds are byte-reproducible: sorted file order, LF newlines, UTF-8 without BOM, and no
+              <span class="mono">lastBuildDate</span> in the feed, since a timestamp from the clock would
+              change every build. A test builds the same source twice, sleeps a second between runs, and
+              compares every byte.</p>
           </div>
           <div class="plates">
             <div class="aside">
               <span class="h">what it does not do</span>
               No front-matter schema beyond a handful of keys, no templating logic, no pagination, no
-              image pipeline, no dev server. And the CI does not stop at the unit tests: it packs the
-              tool, installs it as a global tool, scaffolds a tree and publishes it, because a green
-              suite would not notice broken <span class="mono">bin</span> wiring.
+              image pipeline, no dev server. CI goes past the unit tests: it packs the tool, installs it
+              as a global tool, scaffolds a tree and publishes it, because the unit tests wouldn't notice
+              broken <span class="mono">bin</span> wiring.
             </div>
           </div>
         </div>
@@ -443,47 +438,35 @@ tinysite: 2 problems in the source; nothing was published.</div>
     <div class="row tools reveal" id="04">
       <div class="num">04</div>
       <div>
-        <h3><b>Three more</b>, written for a problem I had</h3>
-        <p class="meta">same rules as above: tests that run in CI, and a README that says what is not true</p>
+        <h3><b>Three more</b> small tools</h3>
+        <p class="meta">tests run in CI, and each README says what the tool does not do</p>
         <div class="body">
           <div>
             <ul class="notes">
               <li><a href="https://github.com/SleepyE5/uptime"><b>uptime</b></a> — an uptime monitor that
                 lives entirely in one repository: a <span class="mono">targets.yml</span>, a cron
                 workflow, and state committed back as JSON, so <span class="mono">git log</span> on that
-                file is the uptime history. When a target goes down it opens its own GitHub issue. It
-                comments on a cadence rather than every five minutes, because an outage that repeats
-                itself a hundred times overnight is an outage you will have muted by morning — and it
-                speaks immediately when the failure <i>changes</i>. 26 commits, 110 tests, and the three
-                targets it is pointed at are this site, its own HTTP-to-HTTPS upgrade, and GitHub's
-                status API. One thing to know: <b>the cron is slow.</b> GitHub queued nothing for the first
-                two weeks, and since 18 November it has run only one to four times a day against a
-                five-minute schedule. I do not know what changed. The README says so before it
-                shows you the table.</li>
+                file is the uptime history. When a target goes down it opens a GitHub issue. It comments on
+                a schedule instead of every five minutes, since a hundred comments overnight just gets the
+                thread muted, but it comments straight away when the failure <i>changes</i>. 26 commits,
+                110 tests. It watches three targets: this site, its own HTTP-to-HTTPS upgrade, and GitHub's
+                status API. One caveat: <b>the cron is slow.</b> GitHub didn't run it at all for the first
+                two weeks, and since 18 November it has run one to four times a day against a five-minute
+                schedule. I don't know what changed. The README says so before the table.</li>
               <li><a href="https://github.com/SleepyE5/pr-guard"><b>pr-guard</b></a> — a GitHub Action
-                with three checkable rules: source changed with no test changed, a file over the line
-                budget, a commit called <span class="mono">fixed stuff</span>. It does not pretend to
-                judge whether your tests are any good, and says so in the README. Bundled to a single
-                <span class="mono">dist/index.js</span> so consuming it needs no install; its own
-                dependencies are the official Actions toolkit and <span class="mono">minimatch</span>,
-                nothing more. 16 commits, 68 tests on Node 20, 22 and 24, and it ships wired to review
-                this repository's own pull requests.</li>
+                with three rules it can check: source changed with no test changed, a file over the line
+                limit, and a commit message like <span class="mono">fixed stuff</span>. It doesn't try to
+                judge whether your tests are any good, and the README says so. It's bundled into a single
+                <span class="mono">dist/index.js</span> so using it needs no install, and its only
+                dependencies are the official Actions toolkit and <span class="mono">minimatch</span>.
+                16 commits, 68 tests on Node 20, 22 and 24, and it reviews this repository's own pull
+                requests.</li>
               <li><a href="https://github.com/SleepyE5/slidelimit"><b>slidelimit</b></a> — sliding-window
-                and token-bucket rate limiting behind one interface, with pluggable storage and every
-                clock read going through an injected <span class="mono">TimeProvider</span>, which is
-                what makes the boundary cases testable to the tick instead of <i>sleep and hope</i>.
-                14 commits, 49 tests, concurrency storms of 256 gated threads, and measured benchmarks
-                rather than claimed ones.</li>
+                and token-bucket rate limiting behind one interface, with pluggable storage. Every clock
+                read goes through an injected <span class="mono">TimeProvider</span>, so boundary cases can
+                be tested exactly instead of with sleeps. 14 commits, 49 tests, concurrency tests with 256
+                gated threads, and benchmarks that were actually measured.</li>
             </ul>
-          </div>
-          <div class="plates">
-            <div class="aside">
-              <span class="h">how the histories were made</span>
-              Each repository was built in small commits as the work happened — parser, then resolver,
-              then the file walker, then the command line — with tests landing next to the code they
-              cover. Nothing is backdated and no commit pretends to be older than it is; you can check
-              the author dates against the order the files appear in.
-            </div>
           </div>
         </div>
         <div class="clip"><span class="h">uptime, three real targets</span>$ node bin/uptime.js run --dry-run
@@ -508,45 +491,42 @@ pr-guard: tests 68 · pass 68 · fail 0</div>
         <p class="meta">javascript · manifest v3 · zero dependencies · MIT<br><i>12 commits · 12 tests · a live demo that needs no install</i></p>
         <div class="body">
           <div>
-            <p>The idea is not mine and the app is small. You put in your hourly wage and a tax rate,
-              and every price on the page gets a badge next to it saying what it costs in worked time.
-              <span class="mono">$449</span> at <span class="mono">$20</span> an hour is not a number, it is
-              2.8 days of sitting at a desk. A checkout is the one place where nobody does that
-              conversion, so I made the page do it.</p>
-            <p>The parsing is where a wrong answer stays invisible. <span class="mono">15% off</span>,
+            <p>The idea isn't mine and the app is small. You enter your hourly wage and a tax rate, and every
+              price on the page gets a badge showing what it costs in hours of work.
+              <span class="mono">$449</span> at <span class="mono">$20</span> an hour is 2.8 days at a
+              desk. Nobody does that conversion at a checkout, so I made the page do it.</p>
+            <p>The parsing is the hard part, because a wrong answer looks fine. <span class="mono">15% off</span>,
               <span class="mono">version 2.1.0</span>, <span class="mono">512 GB</span>,
               <span class="mono">rated 4.8</span>, <span class="mono">roasted 2026.11</span> and
               <span class="mono">555-0142</span> all contain a number and none of them is a price, so a
-              currency symbol or code has to be present before anything gets a badge. That rule is also
-              the honest cost of the thing: a bare <span class="mono">29.99</span> in a layout that puts
-              the <span class="mono">$</span> in a sibling element is missed. Both
-              <span class="mono">1,299.00</span> and <span class="mono">1.299,00</span> read as one
-              thousand two hundred and ninety nine, because the last separator wins, which is the only
-              way to be consistent without knowing the shop's locale.</p>
-            <p>All of that lives in <span class="mono">core.js</span> with no DOM and no Chrome call in
-              it, so <span class="mono">node --test</span> can cover the arithmetic and the refusals, and
-              <span class="mono">content.js</span> is left with only the walking and the inserting. It
-              does not convert currencies: <span class="mono">899 kr</span> gets divided by a wage in
-              dollars and the answer is wrong by whatever the rate is. I left that out rather than hang
-              the headline number off a third-party FX feed, and the badge keeps the original price in its
-              tooltip so you can see what went in.</p>
-            <p>The icons are rendered by a script that writes PNG bytes with zlib, because the extension
-              has no build step and I did not want to add one just to make a picture. The 16px version is
-              drawn separately rather than scaled down, since the tick marks and the angled hands turn to
-              mud at that size.</p>
+              currency symbol or code has to be present before anything gets a badge. The cost is that a
+              bare <span class="mono">29.99</span> in a layout that puts the <span class="mono">$</span>
+              in a sibling element is missed. <span class="mono">1,299.00</span> and
+              <span class="mono">1.299,00</span> both read as one thousand two hundred and ninety nine,
+              because the last separator wins. It's the only consistent rule without knowing the shop's
+              locale.</p>
+            <p>All of that lives in <span class="mono">core.js</span>, which has no DOM and no Chrome calls,
+              so <span class="mono">node --test</span> covers the arithmetic and the refusals and
+              <span class="mono">content.js</span> only walks the page and inserts badges. It doesn't
+              convert currencies: <span class="mono">899 kr</span> would be divided by a wage in dollars
+              and come out wrong by the exchange rate. I left that out instead of depending on a
+              third-party FX feed, and the badge keeps the original price in its tooltip so you can see
+              what went in.</p>
+            <p>The icons come from a script that writes PNG bytes with zlib, because the extension has no
+              build step and I didn't want to add one for a picture. The 16px version is drawn separately
+              instead of scaled down, since the tick marks and angled hands turn to mud at that size.</p>
           </div>
           <div class="plates">
             <div class="aside">
               <span class="h">the version that hung the tab</span>
-              Annotating a page changes the page, which is exactly what a
-              <span class="mono">MutationObserver</span> is watching for. The first version scanned its
-              own output and spun, and the tab went dead before I had anything to look at. Three things
-              hold it now: the nodes a sweep creates go into a <span class="mono">WeakSet</span> so they
-              are never candidates again; the observer's records are drained with
+              Adding badges changes the page, and a <span class="mono">MutationObserver</span> watches for
+              exactly that. The first version scanned its own output in a loop and the tab froze. Three
+              things stop it now: nodes created by a sweep go into a <span class="mono">WeakSet</span> so
+              they're never scanned again; the observer's records are drained with
               <span class="mono">takeRecords()</span> after each write, because the callback runs on a
-              microtask and a flag alone does not hold; and in replace mode the original price is kept on
+              microtask and a flag alone doesn't hold; and in replace mode the original price is kept on
               the badge in <span class="mono">data-tm-src</span>, so switching modes restores the page's
-              own text instead of stacking badges on top of each other.
+              own text instead of stacking badges.
             </div>
           </div>
         </div>
@@ -570,24 +550,24 @@ $129.00        6h 27m<span class="h" style="margin-top:10px">what it left alone<
         <p class="meta">c# · c++ · gdscript · zero dependencies · MIT<br><i>platformer, first person, third person and top-down · a 2D demo in the browser</i></p>
         <div class="body">
           <div>
-            <p>Movement is the part of a game that has to feel right before anything else is worth
-              testing, so this is that part on its own. Put a motor on a body, press Play, then change
-              the numbers until it feels right for your game.</p>
+            <p>Movement has to feel right before anything else in a game is worth testing, so this is just
+              that part. Put a motor on a body, press Play, and change the numbers until it feels right
+              for your game.</p>
             <p>The platformer motors have coyote time, jump buffering, variable jump height, apex hang,
               air jumps, corner correction, wall slide, wall jump and a dash. They run the same fixed-step
-              simulation in all three engines, so a jump tuned in Unity behaves the same in Godot
-              and Unreal. The first person, third person and top-down motors are simpler and share one
+              simulation in all three engines, so a jump tuned in Unity behaves the same in Godot and
+              Unreal. The first person, third person and top-down motors are simpler and share one
               small maths file per engine.</p>
             <p>Jumps, landings, wall jumps, dashes and state changes are all events, so sound and
-              animation hook in without touching the motor. Keyboard, mouse and gamepad work out of the
-              box, or you switch the built-in input off and drive it from code.</p>
+              animation can hook in without touching the motor. Keyboard, mouse and gamepad work out of
+              the box, or you can turn the built-in input off and drive it from code.</p>
           </div>
           <div class="plates">
             <div class="aside">
               <span class="h">what it is not</span>
               No art, no animation, no level. It moves a collider and tells you what happened. The 2D
               motors exist for Unity and Godot only; Unreal gets the 3D ones. Nothing is networked, and
-              it has not been tried with a physical gamepad yet. The README lists the rest.
+              I haven't tried it with a physical gamepad yet. The README lists the rest.
             </div>
           </div>
         </div>
@@ -605,22 +585,22 @@ top-down 2D     TopDownMotor2D       -                               MomentumTop
   </section>
 
   <section id="small" class="reveal">
-    <h2>Smaller things, and what is not here</h2>
+    <h2>Smaller things</h2>
     <div class="body">
       <div>
         <ul class="notes">
           <li><a href="https://github.com/SleepyE5/photo-randomizer"><b>Photo randomizer
-            &amp; PowerPoint maker</b></a> — C# utility. Folder of photos in, shuffled deck out. Written
-            because doing it by hand twice was enough.</li>
+            &amp; PowerPoint maker</b></a> — C# utility. Folder of photos in, shuffled deck out. I wrote it
+            after doing it by hand twice.</li>
           <li><b>Echo Hunter</b> — Unity/C#, a sound-driven hunt. Prototype, private repo, no captures
             worth showing you yet.</li>
           <li><b>Anomalocaris</b> — Unity, ShaderLab and URP visuals for a deep-sea horror pitch. Where
-            my rendering practice happens. Private.</li>
+            I practise rendering. Private.</li>
           <li><a href="https://github.com/SleepyE5/Level-Design-3"><b>Level Design 3</b></a> — group
             project, three 2D platformer levels in Unity 6 on shared prefabs and UI. I built Level 2.
-            It is a work in progress and the repo is public.</li>
+            It's a work in progress and the repo is public.</li>
           <li><b>Other level design coursework</b> — graded submissions, so they stay private. Happy to
-            walk through blockout-to-playable files in an interview.</li>
+            walk through them in an interview.</li>
         </ul>
       </div>
       <div>
@@ -645,8 +625,8 @@ top-down 2D     TopDownMotor2D       -                               MomentumTop
       <div>
         <p style="max-width:64ch">One merged pull request to <a href="https://github.com/Mudlet/Mudlet">Mudlet</a>:
           <a href="https://github.com/Mudlet/Mudlet/pull/12629">Fablerift in the "All games" catalog</a>,
-          taken into their development branch on 11 November 2026. Small change, real review process, and
-          the fastest way for a MUD player to find a world to log into.</p>
+          taken into their development branch on 11 November 2026. A small change, but it went through their review, and it puts Fablerift where MUD players look for
+          a game.</p>
       </div>
     </div>
   </section>
@@ -660,9 +640,8 @@ top-down 2D     TopDownMotor2D       -                               MomentumTop
       <a href="https://play.fablerift.net/">play.fablerift.net</a>
     </div>
     <div style="margin-top:8px">
-      This page is written by hand in one HTML file with one stylesheet's worth of
-      CSS in it — no framework, no build step, no second request for a stylesheet —
-      hosted on GitHub Pages out of <span class="mono">SleepyE5.github.io</span>.
+      Written by hand in a single HTML file, no framework and no build step. Hosted on GitHub Pages
+      at <span class="mono">SleepyE5.github.io</span>.
       Screenshots are real captures from the current build.
     </div>
   </footer>
