@@ -75,13 +75,13 @@ h2{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
 .topbar.on{transform:none}
 .tb-in{display:flex;gap:20px;align-items:center;padding-top:11px;padding-bottom:11px;
   font:12px/1 var(--sans);letter-spacing:.03em}
-.tb-name{font-weight:600;color:var(--fg)}
-.tb-nav{display:flex;gap:16px;margin-left:auto;flex-wrap:wrap}
+.tb-name{font-weight:600;color:var(--fg);white-space:nowrap}
+.tb-nav{display:flex;gap:14px;margin-left:auto;flex-wrap:nowrap;white-space:nowrap}
 .tb-nav a{border-bottom:0;color:var(--fg3)}
 .tb-nav a:hover,.tb-nav a.cur{color:var(--brass)}
-.tb-play{border:1px solid var(--line2);padding:5px 10px;color:var(--fg2)}
+.tb-play{border:1px solid var(--line2);padding:5px 10px;color:var(--fg2);white-space:nowrap}
 .tb-play:hover{border-color:var(--brass);color:var(--brass)}
-@media(max-width:700px){.tb-nav{display:none}}
+@media(max-width:1000px){.tb-nav{display:none}}
 
 /* masthead */
 .mast{padding:88px 0 40px;border-bottom:1px solid var(--line)}
@@ -235,9 +235,9 @@ html.js .reveal.in .plates .plate:nth-child(5){transition-delay:.4s}
   <span class="tb-name">Enrico Sgiarovello</span>
   <nav class="tb-nav" aria-label="sections">
     <a href="#01">01 Fablerift</a><a href="#02">02 linkcheck</a>
-    <a href="#03">03 tinysite</a><a href="#04">04 three more</a>
+    <a href="#03">03 tinysite</a><a href="#04">04 more</a>
     <a href="#05">05 time-money</a><a href="#06">06 momentum-kit</a>
-    <a href="#small">Smaller things</a>
+    <a href="#small">small things</a>
   </nav>
   <a class="tb-play" href="https://play.fablerift.net/">play fablerift</a>
 </div></div>
