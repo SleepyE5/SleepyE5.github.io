@@ -6,32 +6,28 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f1113">
 <title>Enrico Sgiarovello</title>
-<meta name="description" content="Enrico Sgiarovello — solo developer. Ships Fablerift, a MUD in C# on .NET 9 that runs in the browser, plus small games and tools.">
+<meta name="description" content="Enrico Sgiarovello, solo developer. Fablerift, a MUD in C# on .NET 9 that runs in the browser, plus momentum-kit and a handful of small tools.">
 <link rel="canonical" href="https://sleepye5.github.io/">
-<!-- A shared link is the first page most people see, and without these it
-     travels as a bare URL. The card is composed from this page's own type
-     system and a real capture; tools/og-image.py rebuilds it. -->
+<!-- tools/og-image.py rebuilds the card -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Enrico Sgiarovello">
 <meta property="og:url" content="https://sleepye5.github.io/">
-<meta property="og:title" content="Enrico Sgiarovello — solo developer">
-<meta property="og:description" content="I write the server, the clients, the launcher and the installer. Fablerift is the proof: a MUD you can start playing in about a minute, in a browser.">
+<meta property="og:title" content="Enrico Sgiarovello, solo developer">
+<meta property="og:description" content="I write the server, the clients, the launcher and the installer. Fablerift is a MUD you can be playing in a browser in about a minute.">
 <meta property="og:image" content="https://sleepye5.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The name Enrico Sgiarovello set in Georgia over a brass label reading solo developer, C# / .NET, Unity, with a capture of Fablerift's exploration screen beside it.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Enrico Sgiarovello — solo developer">
-<meta name="twitter:description" content="I write the server, the clients, the launcher and the installer. Fablerift is the proof: a MUD you can start playing in about a minute, in a browser.">
+<meta name="twitter:title" content="Enrico Sgiarovello, solo developer">
+<meta name="twitter:description" content="I write the server, the clients, the launcher and the installer. Fablerift is a MUD you can be playing in a browser in about a minute.">
 <meta name="twitter:image" content="https://sleepye5.github.io/assets/og-image.png">
 <meta name="twitter:image:alt" content="The name Enrico Sgiarovello set in Georgia over a brass label reading solo developer, C# / .NET, Unity, with a capture of Fablerift's exploration screen beside it.">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="icon-512.png">
 <style>
-/* Hand-written stylesheet. No framework, no build step, one file.
-   Three faces, three jobs: serif for anything you read, sans for anything you
-   operate, mono for anything that is a fact or a machine's own output. */
 :root{
+  color-scheme:dark;
   --bg:#0f1113; --bg2:#15181b; --bg3:#1b1f23;
   --fg:#e8e6e1; --fg2:#b4b1aa; --fg3:#8f959b;
   --line:#282d33; --line2:#3b4249;
@@ -39,670 +35,512 @@
   --serif:Georgia,'Iowan Old Style','Times New Roman',serif;
   --sans:ui-sans-serif,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
   --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
-  /* a 1.25 scale, so the jump from body to display is measured rather than eyeballed */
-  --s0:17px; --s1:21px; --s2:26px; --s3:32px; --s4:40px; --s5:clamp(44px,6.8vw,68px);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);
-  font:var(--s0)/1.62 var(--serif);-webkit-font-smoothing:antialiased}
-/* without this, scrollbars, the textarea and text selection all come through
-   in the browser's light theme on a near-black page */
-:root{color-scheme:dark}
+  font:17px/1.62 var(--serif);-webkit-font-smoothing:antialiased}
 ::selection{background:rgba(217,164,65,.28);color:#fff}
-:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:1px}
-/* a dot grid rather than paper fibre, fading out so it never competes with
-   text, and two washes of light behind the masthead so the page sits in a
-   room instead of on a flat slab */
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);
-  background-size:26px 26px;
-  -webkit-mask-image:linear-gradient(#000 0%,rgba(0,0,0,.35) 46%,transparent 82%);
-  mask-image:linear-gradient(#000 0%,rgba(0,0,0,.35) 46%,transparent 82%)}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(780px 430px at 20% -10%,rgba(217,164,65,.10),transparent 70%),
-             radial-gradient(640px 400px at 86% 2%,rgba(99,165,140,.055),transparent 72%)}
-.wrap{max-width:960px;margin:0 auto;padding:0 26px;position:relative;z-index:1}
-.mono{font-family:var(--mono)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono);font-size:.86em;white-space:nowrap}
 a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line2)}
 a:hover{color:var(--brass);border-bottom-color:var(--brass)}
 h2{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
-  color:var(--fg3);margin:0 0 26px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  color:var(--fg3);margin:0;padding-bottom:10px;border-bottom:1px solid var(--line)}
 
-/* sticky index: appears once the masthead is gone, marks the row you are reading */
-.topbar{position:fixed;inset:0 0 auto;z-index:20;background:rgba(15,17,19,.94);
-  border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .3s ease}
+.topbar{position:fixed;inset:0 0 auto;z-index:20;background:rgba(15,17,19,.95);
+  border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .25s ease}
 .topbar.on{transform:none}
-.tb-in{display:flex;gap:20px;align-items:center;padding-top:11px;padding-bottom:11px;
-  font:12px/1 var(--sans);letter-spacing:.03em}
-.tb-name{font-weight:600;color:var(--fg);white-space:nowrap}
-.tb-nav{display:flex;gap:14px;margin-left:auto;flex-wrap:nowrap;white-space:nowrap}
-.tb-nav a{border-bottom:0;color:var(--fg3)}
+.tb-in{display:flex;gap:20px;align-items:center;padding-top:11px;padding-bottom:11px;font:12px/1 var(--sans)}
+.tb-name{font-weight:600;white-space:nowrap}
+.tb-nav{display:flex;gap:16px;margin-left:auto;white-space:nowrap}
+.tb-nav a{border:0;color:var(--fg3)}
 .tb-nav a:hover,.tb-nav a.cur{color:var(--brass)}
-.tb-play{border:1px solid var(--line2);padding:5px 10px;color:var(--fg2);white-space:nowrap}
-.tb-play:hover{border-color:var(--brass);color:var(--brass)}
-@media(max-width:1000px){.tb-nav{display:none}}
+@media(max-width:900px){.tb-nav{display:none}.tb-in .btn{margin-left:auto}}
 
-/* masthead */
-.mast{padding:88px 0 40px;border-bottom:1px solid var(--line)}
-.mast h1{font-size:var(--s5);line-height:.96;margin:0;font-weight:400;letter-spacing:-.025em}
+.btn{display:inline-block;font:600 13px/1 var(--sans);letter-spacing:.02em;padding:11px 16px;
+  border:1px solid var(--line2);color:var(--fg);white-space:nowrap}
+.btn:hover{border-color:var(--brass);color:var(--brass)}
+.btn.main{background:var(--brass);border-color:var(--brass);color:#14161a}
+.btn.main:hover{background:#e6b65a;color:#14161a}
+.btn.sm{padding:6px 11px;font-size:12px}
+
+.mast{padding:96px 0 56px;display:grid;grid-template-columns:1fr 190px;gap:24px 56px}
+.mast h1{grid-column:1/-1;font-size:clamp(44px,7vw,72px);line-height:.98;margin:0;
+  font-weight:400;letter-spacing:-.025em}
 .mast h1 b{font-weight:700}
-.mast .line{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin-top:22px}
-.mast .job{font:600 12px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}
-.mast .upd{font:11px/1.4 var(--mono);color:var(--fg3);margin-left:auto}
-/* what the page is for, stated once, so nobody has to guess whether to ask */
-.mast .status{margin:20px 0 0;padding:12px 16px;border:1px solid var(--line2);
-  border-left:3px solid var(--brass);background:var(--bg2);max-width:52em;
-  display:flex;gap:14px;align-items:baseline;font:13px/1.6 var(--sans);color:var(--fg)}
-.mast .status .k{flex:none;font:600 10px/1 var(--mono);letter-spacing:.16em;
+.job{display:block;margin:-8px 0 22px;font:600 12px/1.4 var(--sans);letter-spacing:.1em;
   text-transform:uppercase;color:var(--brass)}
-.mast .status p{margin:0}
-@media(max-width:780px){.mast .status{flex-direction:column;gap:8px;padding:12px 14px}}
-/* ch measures the digit zero, which is wider than running text: 60ch here was
-   still 84 characters a line, so the measure is capped in em instead */
-.pitch{font-size:var(--s1);line-height:1.58;max-width:26em;margin:0;color:var(--fg2)}
-.pitch em{font-style:italic;color:var(--fg)}
-.mast-body{display:grid;grid-template-columns:1fr 200px;gap:38px;align-items:start;margin:30px 0 0}
-.mast .index{display:grid;gap:9px;font:12px/1.4 var(--sans);
+.pitch{font-size:22px;line-height:1.5;max-width:25em;margin:0;color:var(--fg)}
+.pitch em{color:var(--brass)}
+.now{margin:18px 0 0;max-width:36em;font:14px/1.6 var(--sans);color:var(--fg2)}
+.cta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:30px;font:13px/1 var(--sans)}
+.cta .quiet{color:var(--fg2)}
+.index{align-self:end;display:grid;gap:8px;font:13px/1.4 var(--sans);
   border-left:1px solid var(--line);padding-left:18px}
-.mast .index .h{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg3);margin-bottom:4px}
-.mast .index a{border-bottom:0;color:var(--fg2);display:block}
-.mast .index a:hover{color:var(--brass)}
-.mast .index .n{font-family:var(--mono);color:var(--fg3);margin-right:8px}
-@media(max-width:780px){.mast-body{grid-template-columns:1fr;gap:26px}.mast{padding-top:56px}}
-.rail{display:flex;flex-wrap:wrap;gap:0;margin:34px 0 0;padding-top:2px;
-  border-top:1px solid var(--line)}
-.rail div{padding:16px 26px 0 0;margin-right:26px;border-right:1px solid var(--line)}
-.rail div:last-child{border-right:0;margin-right:0}
-.rail dt{font:400 22px/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--brass)}
-.rail dd{margin:7px 0 0;font:11px/1.4 var(--sans);letter-spacing:.03em;color:var(--ink3)}
-@media(max-width:620px){.rail div{border-right:0;padding-right:0;margin-right:30px}}
-.entry{margin:26px 0 0;display:flex;gap:10px;flex-wrap:wrap;font:600 12px/1 var(--sans);letter-spacing:.04em}
-.entry a{padding:9px 14px;border:1px solid var(--line2);background:var(--bg2);color:var(--fg2)}
-.entry a:hover{background:var(--brass);color:#14161a;border-color:var(--brass)}
-
-/* numbered index rows */
-section{padding:64px 0 12px}
-.row{display:grid;grid-template-columns:56px 1fr;gap:0 24px;padding:38px 0;border-bottom:1px solid var(--line);
-  scroll-margin-top:74px;position:relative}
-.row .num{transition:color .35s ease}
-.row.cur .num{color:var(--brass)}
-@media(min-width:900px){
-  .row::before{content:"";position:absolute;left:-15px;top:44px;bottom:44px;width:2px;
-    background:var(--brass);opacity:0;transform:scaleY(.2);transform-origin:top;
-    transition:opacity .35s ease,transform .45s ease}
-  .row.cur::before{opacity:1;transform:scaleY(1)}
+.index a{border:0;color:var(--fg2)}
+.index a:hover{color:var(--brass)}
+.index .n{font-family:var(--mono);font-size:11px;color:var(--fg3);margin-right:8px}
+.upd{font:11px/1 var(--mono);color:var(--fg3);margin-top:6px}
+@media(max-width:760px){
+  .mast{grid-template-columns:1fr;padding:56px 0 40px}
+  .pitch{font-size:20px}
+  .index{display:none}
 }
+
+section{padding:56px 0 0}
+.row{display:grid;grid-template-columns:48px 1fr;gap:0 20px;padding:40px 0;
+  border-bottom:1px solid var(--line);scroll-margin-top:60px}
 .row:last-child{border-bottom:0}
-.num{font:12px/2.1 var(--mono);color:var(--fg3)}
-.row h3{font-size:var(--s3);margin:0;font-weight:400;letter-spacing:-.015em;
-  max-width:30ch;text-wrap:balance;line-height:1.16}
-.row h3 b{font-weight:700}
-.meta{font:11.5px/1.6 var(--mono);color:var(--fg3);margin:10px 0 16px;max-width:62ch;text-wrap:pretty}
-.meta i{font-style:normal;color:var(--oxide)}
-.row p{margin:0 0 14px;max-width:60ch;text-wrap:pretty;color:var(--fg2)}
-.row p:last-child{margin-bottom:0}
-.row .mono{font-size:.84em;color:var(--fg)}
-.body{display:grid;grid-template-columns:1.28fr .72fr;gap:34px;align-items:start}
-@media(max-width:780px){.body{grid-template-columns:1fr;gap:26px}.row{grid-template-columns:34px 1fr}}
-
-/* matted prints: a dark mount and a hairline, no tape, no tilt, no shadow */
-.plate{margin:0 0 20px;background:var(--bg2);padding:11px 11px 12px;border:1px solid var(--line);
-  position:relative;transition:border-color .2s ease}
-.plate:hover{border-color:var(--rule2)}
-.plate img:hover{border-color:var(--brass)}
-.plate::after{content:"click to enlarge";position:absolute;right:11px;bottom:12px;
-  font:10px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--brass);
-  opacity:0;transition:opacity .2s ease}
-.plate:hover::after{opacity:1}
-.plate img{display:block;width:100%;height:auto;max-height:320px;object-fit:contain;
-  cursor:zoom-in;border:1px solid var(--line2);background:var(--bg3)}
-.plate figcaption{margin:11px 2px 1px;font:11px/1.45 var(--sans);letter-spacing:.03em;color:var(--fg3)}
-.plates{display:grid;gap:20px}
-
-/* real output from the tools, quieter than a plate */
-.clip{border-left:2px solid var(--oxide);background:var(--bg2);padding:14px 16px;
-  font:11px/1.75 var(--mono);color:var(--fg2);white-space:pre-wrap}
-/* tool output is fixed-width text: let it keep its columns and scroll rather than
-   fold "nothing at that path" under the destination it belongs to */
-.tools .clip{white-space:pre;overflow-x:auto;padding-bottom:10px;margin-top:24px}
-.tools .clip .h{white-space:normal}
-/* a pre block reports a huge min-content width, and a grid item will not shrink
-   below its content unless told to -- which is how one line of terminal output
-   pushed the whole page sideways on a phone */
-.row>div,.body>div{min-width:0}
-@media(max-width:780px){.tools .clip{white-space:pre-wrap;font-size:10.5px}}
-/* The output block is taken out of the print column and given the full measure
-   below it: a real terminal line is 69 characters, which is wider than any
-   column this layout can offer beside prose, and truncating or wrapping tool
-   output is how a quote stops looking like evidence. */
-.clip .h{display:block;font:600 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
-  color:var(--oxide);margin-bottom:10px}
-.clip .bad{color:var(--bad)}
-.clip .you{color:var(--fg)}
-
-/* plain lists, not cards */
-dl.facts{margin:0;font:12px/1.9 var(--mono);font-variant-numeric:tabular-nums;
-  display:grid;grid-template-columns:auto 1fr}
-dl.facts dt{color:var(--fg3);padding-right:18px;white-space:nowrap}
-dl.facts dd{margin:0;color:var(--fg2)}
-ul.notes{margin:0;padding-left:0;list-style:none}
-ul.notes li{margin:0 0 13px;padding-left:20px;position:relative;color:var(--fg2)}
-ul.notes li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;
-  background:var(--brass)}
-ul.notes b{color:var(--fg);font-weight:700}
-.aside{background:var(--bg2);border-left:2px solid var(--brass);padding:18px 20px;
-  font-size:16px;line-height:1.62;color:var(--fg2)}
-.aside .h{font:600 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
-  color:var(--brass);display:block;margin-bottom:11px}
-footer{margin-top:56px;padding:34px 0 72px;border-top:1px solid var(--line);
-  font:12px/1.85 var(--sans);color:var(--fg3)}
-footer a{color:var(--fg2);border-bottom-color:var(--line2)}
-footer p{margin:0;max-width:80ch}
-
-#lightbox{position:fixed;inset:0;background:rgba(8,9,11,.97);display:none;
-  grid-template-rows:1fr auto;justify-items:center;align-content:center;gap:14px;
-  z-index:30;padding:26px;cursor:zoom-out}
-#lightbox.on{display:grid}
-#lightbox img{max-width:100%;max-height:80vh;background:var(--bg2);padding:10px;
-  border:1px solid var(--line2);cursor:default}
-.lb-bar{display:flex;gap:18px;align-items:baseline;font:12px/1.4 var(--sans);color:var(--ink2)}
-#lb-n{font-size:11px;color:var(--ink3);letter-spacing:.08em}
-@media(max-width:620px){.lb-bar{flex-direction:column;gap:4px;align-items:center}}
-
-/* content arrives instead of being already there; never at the expense of
-   anyone who asked for no motion */
-.reveal{opacity:1;transform:none}
-html.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
-html.js .reveal.in{opacity:1;transform:none}
-html.js .plates .plate{opacity:0;transform:translateY(14px);
-  transition:opacity .5s ease,transform .5s ease}
-html.js .reveal.in .plates .plate{opacity:1;transform:none}
-html.js .reveal.in .plates .plate:nth-child(2){transition-delay:.1s}
-html.js .reveal.in .plates .plate:nth-child(3){transition-delay:.2s}
-html.js .reveal.in .plates .plate:nth-child(4){transition-delay:.3s}
-html.js .reveal.in .plates .plate:nth-child(5){transition-delay:.4s}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  html.js .reveal{opacity:1;transform:none;transition:none}
-  .topbar{transition:none}
+.num{font:12px/2.4 var(--mono);color:var(--fg3)}
+.row.cur .num{color:var(--brass)}
+.row>div{min-width:0}
+.row h3{font-size:30px;line-height:1.15;margin:0;font-weight:700;letter-spacing:-.015em}
+.row h3 + .sub{margin:6px 0 0;font-size:19px;line-height:1.35;color:var(--fg2);font-style:italic}
+.meta{font:12px/1.6 var(--mono);color:var(--fg3);margin:12px 0 18px}
+.row p{margin:0 0 14px;max-width:62ch;color:var(--fg2)}
+.row p strong{color:var(--fg);font-weight:400}
+.row .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.split{display:grid;grid-template-columns:1fr 280px;gap:36px;align-items:start}
+.split>div{min-width:0}
+@media(max-width:760px){
+  .row{grid-template-columns:1fr;padding:32px 0}
+  .num{line-height:1;margin-bottom:10px}
+  .split{grid-template-columns:1fr;gap:20px}
+  .row h3{font-size:26px}
 }
+
+/* fablerift gets the screenshots, so it gets its own layout */
+.hero-shot{margin:0 0 22px}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 0}
+.shot{margin:0}
+.shot button{all:unset;display:block;width:100%;cursor:zoom-in;border:1px solid var(--line2);background:var(--bg3)}
+.shot button:hover{border-color:var(--brass)}
+.shot button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.shot img{display:block;width:100%;height:auto}
+.shots img{aspect-ratio:11/9;object-fit:cover;object-position:top}
+.shot figcaption{margin-top:8px;font:12px/1.4 var(--sans);color:var(--fg3)}
+@media(max-width:760px){.shots{grid-template-columns:repeat(2,1fr)}}
+
+dl.facts{margin:0;font:12.5px/1.5 var(--mono);display:grid;grid-template-columns:auto 1fr;gap:8px 16px}
+dl.facts dt{color:var(--fg3)}
+dl.facts dd{margin:0;color:var(--fg)}
+.facts-box{border-top:2px solid var(--brass);background:var(--bg2);padding:18px 18px 20px}
+.facts-box p{margin:16px 0 0;font:13px/1.55 var(--sans);color:var(--fg2)}
+
+.note{margin:6px 0 0;padding:14px 18px;background:var(--bg2);border-left:2px solid var(--brass);
+  font-size:15.5px;line-height:1.6;color:var(--fg2)}
+.note b{display:block;margin-bottom:6px;font:600 10px/1 var(--sans);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--brass)}
+
+/* terminal output keeps its columns and scrolls sideways if it has to */
+.clip{margin:18px 0 0;padding:14px 16px;background:var(--bg2);border-left:2px solid var(--oxide);
+  font:11.5px/1.75 var(--mono);color:var(--fg2);white-space:pre;overflow-x:auto}
+.clip .h{display:block;margin-bottom:8px;font:600 10px/1 var(--sans);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--oxide);white-space:normal}
+.clip .h + .h, .clip .gap{margin-top:12px}
+
+ul.list{margin:0;padding:0;list-style:none}
+ul.list li{margin:0 0 16px;padding-left:18px;position:relative;color:var(--fg2);max-width:64ch}
+ul.list li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;background:var(--brass)}
+ul.list li > a:first-child, ul.list li > b:first-child{color:var(--fg);font-weight:700}
+
+footer{margin-top:64px;padding:32px 0 64px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:8px 20px;font:13px/1.6 var(--sans);color:var(--fg3)}
+footer a{color:var(--fg2)}
+
+#lightbox{position:fixed;inset:0;z-index:30;display:none;place-items:center;
+  background:rgba(8,9,11,.96);padding:24px}
+#lightbox.on{display:grid}
+#lightbox figure{margin:0;display:grid;justify-items:center;gap:12px}
+#lightbox img{max-width:min(100%,1100px);max-height:80vh;border:1px solid var(--line2);background:var(--bg2)}
+#lightbox figcaption{font:13px/1.4 var(--sans);color:var(--fg2)}
+#lb-n{margin-left:12px;font-family:var(--mono);color:var(--fg3)}
+.lb-btn{all:unset;position:absolute;font:24px/1 var(--sans);color:var(--fg2);padding:12px 16px;cursor:pointer}
+.lb-btn:hover{color:var(--brass)}
+.lb-btn:focus-visible{outline:2px solid var(--brass)}
+#lb-close{top:10px;right:10px}
+#lb-prev{left:6px;top:50%;transform:translateY(-50%)}
+#lb-next{right:6px;top:50%;transform:translateY(-50%)}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.topbar{transition:none}}
 </style>
 </head>
 <body>
 
 <div class="topbar" id="topbar"><div class="wrap tb-in">
   <span class="tb-name">Enrico Sgiarovello</span>
-  <nav class="tb-nav" aria-label="sections">
-    <a href="#01">01 Fablerift</a><a href="#02">02 linkcheck</a>
-    <a href="#03">03 tinysite</a><a href="#04">04 more</a>
-    <a href="#05">05 time-money</a><a href="#06">06 momentum-kit</a>
-    <a href="#small">small things</a>
+  <nav class="tb-nav" aria-label="Sections">
+    <a href="#fablerift">Fablerift</a>
+    <a href="#momentum-kit">momentum-kit</a>
+    <a href="#linkcheck">linkcheck</a>
+    <a href="#tinysite">tinysite</a>
+    <a href="#time-money">time-money</a>
+    <a href="#more">more tools</a>
+    <a href="#small">other work</a>
   </nav>
-  <a class="tb-play" href="https://play.fablerift.net/">play fablerift</a>
+  <a class="btn main sm" href="https://play.fablerift.net/">Play Fablerift</a>
 </div></div>
 
 <div class="wrap">
 
   <header class="mast">
     <h1><b>Enrico</b> Sgiarovello</h1>
-    <div class="line">
-      <span class="job">solo developer · c# / .net · unity</span>
-      <span class="upd mono">updated 5 dec 2026</span>
-    </div>
-    <div class="status">
-      <span class="k">status</span>
-      <p>Studying game design and production at Griffith Film School in Brisbane. Open to
-        game-dev or c#/.NET roles alongside that, and to contract work on someone else's
-        project. Fablerift always needs testers.</p>
-    </div>
-    <div class="mast-body">
-      <p class="pitch">I write all of it myself: the server, the clients, the launcher, the installer and the
-        download page. <em>Fablerift</em> is what that adds up to. It's a MUD you can start playing in a
-        browser in about a minute, and the browser players share a world with the Telnet players.</p>
-      <nav class="index" aria-label="contents">
-        <span class="h">contents</span>
-        <a href="#01"><span class="n">01</span>Fablerift</a>
-        <a href="#02"><span class="n">02</span>linkcheck</a>
-        <a href="#03"><span class="n">03</span>tinysite</a>
-        <a href="#04"><span class="n">04</span>three more</a>
-        <a href="#05"><span class="n">05</span>time-money</a>
-        <a href="#06"><span class="n">06</span>momentum-kit</a>
-        <a href="#small"><span class="n">—</span>smaller things</a>
-      </nav>
-    </div>
-    <dl class="rail">
-      <div><dt>247</dt><dd>hand-written rooms</dd></div>
-      <div><dt>10</dt><dd>regions to walk</dd></div>
-    </dl>
-    <div class="entry">
-      <a href="https://play.fablerift.net/">play fablerift →</a>
-      <a href="#01">what I built</a>
-      <a href="#small">small things</a>
-      <a href="https://github.com/SleepyE5">github</a>
-      <a href="https://www.linkedin.com/in/enrico-sgiarovello/">linkedin</a>
-      <a href="mailto:EnricoFJS@proton.me">email me</a>
-    </div>
-  </header>
-
-  <section>
-    <h2>Things I made and finished</h2>
-
-    <div class="row reveal" id="01">
-      <div class="num">01</div>
-      <div>
-        <h3><b>Fablerift</b> — text RPG, browser + Telnet + SSH</h3>
-        <p class="meta">C# · net9.0 · all rights reserved</p>
-        <div class="body">
-          <div>
-            <p>A MUD written from the socket up. You type commands and walk around
-              <strong>247 hand-written rooms across ten regions</strong>: forest, coast, desert and frozen
-              peak. Night and weather change what's in them. You can gather, craft, cook, trade with the
-              player next to you, run dungeons in a party, and finish a five-chapter story.</p>
-            <p>The part I'm proudest of is the install. Windows, Linux and Apple silicon Mac players each get
-              a proper download: an MSI that doesn't need an admin password, an AppImage you chmod and run,
-              a macOS bundle, and a SHA-256 next to every archive. The launcher checks the latest GitHub
-              release, asks before it installs, and keeps the two previous versions so a bad update can be
-              rolled back.</p>
-            <p>Server owners get a web admin panel built into the server and a hosting kit, so you can run
-              your own.</p>
-            <div class="aside" style="margin-top:16px">
-              <span class="h">why the browser client is the real one</span>
-              It's not a demo or a lite build. Browser and Telnet players connect to the same server process and
-              meet in the same rooms. <span class="mono">mud.fablerift.net:4000</span>, or
-              <span class="mono">:4443</span> with TLS, is the same world as the play link.
-            </div>
-          </div>
-          <div class="plates">
-            <figure class="plate"><picture><source type="image/webp" srcset="assets/02-exploration.webp"><img src="assets/02-exploration.png" alt="Fablerift exploration" width="1100" height="899" loading="lazy"></picture><figcaption>exploration · pinewood vale</figcaption></figure>
-            <figure class="plate"><picture><source type="image/webp" srcset="assets/03-combat.webp"><img src="assets/03-combat.png" alt="Fablerift combat" width="1100" height="899" loading="lazy"></picture><figcaption>combat, before the numbers moved</figcaption></figure>
-            <figure class="plate"><picture><source type="image/webp" srcset="assets/11-phone.webp"><img src="assets/11-phone.png" alt="Fablerift phone UI" width="1100" height="2380" loading="lazy"></picture><figcaption>the in-game phone. yes, really</figcaption></figure>
-            <figure class="plate"><picture><source type="image/webp" srcset="assets/06-multiplayer.webp"><img src="assets/06-multiplayer.png" alt="Fablerift party panel with two members and the party chat channel" width="1100" height="899" loading="lazy"></picture><figcaption>a party, and the chat that runs it</figcaption></figure>
-            <figure class="plate"><picture><source type="image/webp" srcset="assets/07-dungeon.webp"><img src="assets/07-dungeon.png" alt="Fablerift dungeon entrance, the Sunken Crypt at danger tier two" width="1100" height="899" loading="lazy"></picture><figcaption>the sunken crypt · danger tier 2</figcaption></figure>
-          </div>
-        </div>
-        <div class="entry" style="margin-top:18px">
-          <a href="https://fablerift.net/">official site</a>
-          <a href="https://github.com/SleepyE5/Fablerift-releases/releases/latest">downloads</a>
-          <a href="https://discord.gg/ecq88z7H9A">discord</a>
-        </div>
-        <p class="meta" style="margin-top:14px">the source repo is private while the game is live. The release page, update feed and server list are public. Ask and I'll walk you through the code.</p>
+    <div>
+      <span class="job">Solo developer · C# / .NET · Unity</span>
+      <p class="pitch">I build games and the tools around them, usually the whole stack myself.
+        <em>Fablerift</em> is the big one: a MUD where I wrote the server, the clients, the launcher,
+        the installer and the download page. You can be playing it in a browser in about a minute.</p>
+      <p class="now">Studying game design and production at Griffith Film School in Brisbane.
+        Open to game-dev or C#/.NET roles alongside that, and to contract work on someone else's project.</p>
+      <div class="cta">
+        <a class="btn main" href="https://play.fablerift.net/">Play Fablerift</a>
+        <a class="btn" href="mailto:EnricoFJS@proton.me">Email me</a>
+        <a class="quiet" href="https://github.com/SleepyE5">GitHub</a>
+        <a class="quiet" href="https://www.linkedin.com/in/enrico-sgiarovello/">LinkedIn</a>
       </div>
     </div>
-    <div class="row tools reveal" id="02">
-      <div class="num">02</div>
+    <nav class="index" aria-label="Contents">
+      <a href="#fablerift"><span class="n">01</span>Fablerift</a>
+      <a href="#momentum-kit"><span class="n">02</span>momentum-kit</a>
+      <a href="#linkcheck"><span class="n">03</span>linkcheck</a>
+      <a href="#tinysite"><span class="n">04</span>tinysite</a>
+      <a href="#time-money"><span class="n">05</span>time-money</a>
+      <a href="#more"><span class="n">06</span>three more tools</a>
+      <a href="#small"><span class="n">··</span>other work</a>
+      <span class="upd">updated 11 dec 2026</span>
+    </nav>
+  </header>
+
+  <section aria-labelledby="games">
+    <h2 id="games">Games</h2>
+
+    <article class="row" id="fablerift">
+      <div class="num">01</div>
       <div>
-        <h3><b>linkcheck</b> — finds Markdown links that go nowhere, before a reader does</h3>
-        <p class="meta">node 20+ · zero dependencies · MIT<br><i>12 commits · 86 tests · CI on three node versions</i></p>
-        <div class="body">
+        <h3>Fablerift</h3>
+        <p class="sub">A text RPG you can play in a browser, over Telnet or over SSH</p>
+        <p class="meta">C# · .NET 9 · all rights reserved</p>
+        <div class="split">
           <div>
-            <p>READMEs go stale. A file gets renamed, a heading changes, an image moves, and the link still
-              looks fine in the editor. linkcheck resolves the links in a tree against the filesystem and
-              reports the ones that miss: paths, root-relative paths,
-              <span class="mono">#anchors</span> into other files, reference definitions and raw
-              <span class="mono">&lt;img&gt;</span> tags.</p>
-            <p>Most of the work was deciding what not to report. A link inside a fenced code block is an
-              example of syntax, not a real reference. A bare <span class="mono">[sic]</span> in prose
-              isn't a link. A dead definition in a README footer counts once, not once per mention, and
-              <span class="mono">mailto:</span> isn't a file. Without those rules it reports errors nobody
-              can fix, and people turn it off.</p>
-            <p>External URLs are only checked with <span class="mono">--external</span>, and only
-              <span class="mono">404</span>, <span class="mono">410</span> and
-              <span class="mono">451</span> count as broken. A 403 or a rate limit is reported separately
-              as <i>unreachable</i>, since that usually means the site is fine.</p>
+            <p>A MUD written from the socket up. You type commands and walk <strong>247 hand-written rooms
+              across ten regions</strong>: forest, coast, desert, frozen peak. Night and weather change
+              what's in them. You can gather, craft, cook, trade with the player next to you, run dungeons
+              in a party and finish a five-chapter story.</p>
+            <p>Browser, Telnet and SSH players connect to the same server process and meet in the same rooms.
+              <span class="mono">mud.fablerift.net:4000</span> (or <span class="mono">:4443</span> with TLS)
+              is the same world as the play link.</p>
+            <p>The part I'm proudest of is the install. Windows gets an MSI that doesn't need an admin
+              password, Linux an AppImage, Apple silicon Macs a proper bundle, and every archive has a
+              SHA-256 next to it. The launcher checks for the latest release, asks before it installs and
+              keeps the two previous versions, so a bad update can be rolled back. Server owners get a web
+              admin panel built into the server and a hosting kit for running their own.</p>
           </div>
-          <div class="plates">
-            <div class="aside">
-              <span class="h">the bug that mattered</span>
-              Installed from the tarball it ran silently and exited 0. The entry-point check compared a
-              symlink path as a string, so a broken install looked like a clean run, which is the worst
-              result for a tool that exists to report problems. No test caught it. I found it by
-              installing the thing. There's a test now.
+          <div>
+            <figure class="shot hero-shot"><button type="button" aria-label="Enlarge: exploring Pinewood Vale"><picture><source type="image/webp" srcset="assets/02-exploration.webp"><img src="assets/02-exploration.png" alt="Fablerift's browser client: room description, exits and the side panels" width="1100" height="899"></picture></button><figcaption>exploring Pinewood Vale</figcaption></figure>
+            <div class="facts-box">
+              <dl class="facts">
+                <dt>rooms</dt><dd>247, written by hand</dd>
+                <dt>regions</dt><dd>10</dd>
+                <dt>story</dt><dd>5 chapters</dd>
+                <dt>clients</dt><dd>browser, Telnet, SSH</dd>
+                <dt>installs</dt><dd>Windows, Linux, macOS</dd>
+              </dl>
+              <p>The source is private while the game is live. Ask and I'll walk you through the code.
+                Fablerift always needs testers.</p>
             </div>
           </div>
         </div>
-        <div class="clip"><span class="h">a real run, real output</span>README.md
+        <div class="shots">
+          <figure class="shot"><button type="button" aria-label="Enlarge: combat"><picture><source type="image/webp" srcset="assets/03-combat.webp"><img src="assets/03-combat.png" alt="Fablerift combat log against a forest wolf" width="1100" height="899" loading="lazy"></picture></button><figcaption>combat, before the numbers moved</figcaption></figure>
+          <figure class="shot"><button type="button" aria-label="Enlarge: the in-game phone"><picture><source type="image/webp" srcset="assets/11-phone.webp"><img src="assets/11-phone.png" alt="Fablerift's phone layout with movement buttons and tabs" width="1100" height="2380" loading="lazy"></picture></button><figcaption>the phone layout</figcaption></figure>
+          <figure class="shot"><button type="button" aria-label="Enlarge: party panel"><picture><source type="image/webp" srcset="assets/06-multiplayer.webp"><img src="assets/06-multiplayer.png" alt="Fablerift party panel with two members and the party chat channel" width="1100" height="899" loading="lazy"></picture></button><figcaption>a party and its chat</figcaption></figure>
+          <figure class="shot"><button type="button" aria-label="Enlarge: the Sunken Crypt"><picture><source type="image/webp" srcset="assets/07-dungeon.webp"><img src="assets/07-dungeon.png" alt="Fablerift dungeon entrance, the Sunken Crypt at danger tier two" width="1100" height="899" loading="lazy"></picture></button><figcaption>the Sunken Crypt, danger tier 2</figcaption></figure>
+        </div>
+        <div class="links">
+          <a class="btn main" href="https://play.fablerift.net/">Play in the browser</a>
+          <a class="btn" href="https://github.com/SleepyE5/Fablerift-releases/releases/latest">Downloads</a>
+          <a class="btn" href="https://fablerift.net/">fablerift.net</a>
+          <a class="btn" href="https://discord.gg/ecq88z7H9A">Discord</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="row" id="momentum-kit">
+      <div class="num">02</div>
+      <div>
+        <h3>momentum-kit</h3>
+        <p class="sub">Character movement for Unity 6, Unreal 5 and Godot 4</p>
+        <p class="meta">C# · C++ · GDScript · no dependencies · MIT</p>
+        <p>Movement has to feel right before anything else in a game is worth testing, so this is only
+          that part. Put a motor on a body, press Play and tune the numbers.</p>
+        <p>The platformer motors have coyote time, jump buffering, variable jump height, apex hang, air
+          jumps, corner correction, wall slide, wall jump and a dash. All three engines run the same
+          fixed-step simulation, so a jump tuned in Unity behaves the same in Godot and Unreal. Jumps,
+          landings, dashes and state changes come out as events, so sound and animation hook in without
+          touching the motor. There are simpler first person, third person and top-down motors too.</p>
+        <p>No art, animation or levels, and nothing is networked. The 2D motors are Unity and Godot only,
+          and I haven't tried it with a physical gamepad yet.</p>
+        <div class="clip"><span class="h">what you add to a body</span>                Unity                Unreal                          Godot
+platformer 2D   PlatformerMotor2D    -                               MomentumBody2D
+platformer 3D   PlatformerMotor3D    UMomentumComponent              MomentumBody3D
+first person    FirstPersonMotor3D   UMomentumFirstPersonComponent   MomentumFirstPersonMotor3D
+top-down 2D     TopDownMotor2D       -                               MomentumTopDownMotor2D</div>
+        <div class="links">
+          <a class="btn main" href="https://sleepye5.github.io/momentum-kit/">Try the 2D demo</a>
+          <a class="btn" href="https://github.com/SleepyE5/momentum-kit">Source</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section aria-labelledby="tools">
+    <h2 id="tools">Tools</h2>
+
+    <article class="row" id="linkcheck">
+      <div class="num">03</div>
+      <div>
+        <h3>linkcheck</h3>
+        <p class="sub">Finds Markdown links that point nowhere, before a reader does</p>
+        <p class="meta">Node 20+ · no dependencies · MIT · 86 tests</p>
+        <div class="split">
+          <div>
+            <p>READMEs go stale. A file gets renamed or a heading changes, and the link still looks fine in
+              the editor. linkcheck resolves every link in a tree against the filesystem: paths,
+              root-relative paths, <span class="mono">#anchors</span> into other files, reference
+              definitions and raw <span class="mono">&lt;img&gt;</span> tags.</p>
+            <p>Most of the work was deciding what to leave alone. A link inside a code fence is an example.
+              A bare <span class="mono">[sic]</span> in prose isn't a link. A dead definition counts once,
+              however often it's used. External URLs are only checked with
+              <span class="mono">--external</span>, and only 404, 410 and 451 count as broken; a 403 or a
+              rate limit gets reported as unreachable.</p>
+          </div>
+          <p class="note"><b>The bug that mattered</b>Installed from the tarball, it ran silently and
+            exited 0. The entry-point check compared a symlink path as a string, so a broken install
+            looked like a clean run. No test caught it. I found it by installing it, and there's a test
+            now.</p>
+        </div>
+        <div class="clip"><span class="h">sample run</span>README.md
      4  missing-file    docs/CHANGELOG.md  nothing at that path
      5  missing-file    assets/banner.png  nothing at that path
      6  missing-anchor  docs/guide.md#instal  no heading of that name
     14  missing-file    docs/old-report.md  nothing at that path
 
-4 problems in 1 file  ·  checked 2 files, 13 links<span class="h" style="margin-top:10px">what it stayed quiet about</span>[the spec](https://example.com/spec)   not asked, no --external
+4 problems in 1 file  ·  checked 2 files, 13 links<span class="h gap">left alone on purpose</span>[the spec](https://example.com/spec)   not asked, no --external
 [shortcut in prose]                    rendered as text by GitHub
 ![logo](data:image/png;base64,AAA)     inline, not a file
-`[guide](docs/guide.md)`               inside a fence, so not a promise</div>
-        <div class="entry" style="margin-top:18px">
-          <a href="https://github.com/SleepyE5/linkcheck">github.com/SleepyE5/linkcheck →</a>
-          <a href="https://github.com/SleepyE5/linkcheck/blob/main/README.md">what it refuses to report</a>
+`[guide](docs/guide.md)`               inside a fence</div>
+        <div class="links">
+          <a class="btn" href="https://github.com/SleepyE5/linkcheck">Source</a>
         </div>
       </div>
-    </div>
+    </article>
 
-    <div class="row tools reveal" id="03">
-      <div class="num">03</div>
+    <article class="row" id="tinysite">
+      <div class="num">04</div>
       <div>
-        <h3><b>tinysite</b> — a static site generator small enough to read end to end</h3>
-        <p class="meta">c# · net10.0 global tool · MIT<br><i>15 commits · 284 tests · no packages at all</i></p>
-        <div class="body">
-          <div>
-            <p>Markdown and one HTML template go in; pages, an archive, tag pages and an RSS feed come out.
-              The Markdown converter is hand-written, 820 lines with no dependencies, which is most of why
-              the project exists. I wanted to know exactly what happens to a fenced code block that
-              contains a closing fence.</p>
-            <p>A file named <span class="mono">2026-01-01-hello.md</span> is a post and goes into the archive
-              and the feed; without the date prefix it's a page. One layout with
-              <span class="mono">{{placeholders}}</span> does the rest. Placeholders are HTML-escaped
-              unless the builder registers them as raw, so a <span class="mono">&lt;script&gt;</span> in a
-              post title shows up as text in the <span class="mono">&lt;head&gt;</span> while the converted
-              body keeps its <span class="mono">&lt;strong&gt;</span>.</p>
-            <p>Builds are byte-reproducible: sorted file order, LF newlines, UTF-8 without BOM, and no
-              <span class="mono">lastBuildDate</span> in the feed, since a timestamp from the clock would
-              change every build. A test builds the same source twice, sleeps a second between runs, and
-              compares every byte.</p>
-          </div>
-          <div class="plates">
-            <div class="aside">
-              <span class="h">what it does not do</span>
-              No front-matter schema beyond a handful of keys, no templating logic, no pagination, no
-              image pipeline, no dev server. CI goes past the unit tests: it packs the tool, installs it
-              as a global tool, scaffolds a tree and publishes it, because the unit tests wouldn't notice
-              broken <span class="mono">bin</span> wiring.
-            </div>
-          </div>
-        </div>
-        <div class="clip"><span class="h">the installed tool, a real build</span>$ tinysite build --source . --output _site \
+        <h3>tinysite</h3>
+        <p class="sub">A static site generator small enough to read in one sitting</p>
+        <p class="meta">C# · .NET 10 global tool · no packages · MIT · 284 tests</p>
+        <p>Markdown and one HTML template go in; pages, an archive, tag pages and an RSS feed come out.
+          I wrote the Markdown converter myself, 820 lines, which is most of why the project exists: I
+          wanted to know exactly what happens to a fenced code block that contains a closing fence.</p>
+        <p>Builds are byte-reproducible (sorted file order, LF newlines, UTF-8 without a BOM, no clock
+          time in the feed), and a test builds the same source twice a second apart and compares every
+          byte. CI also packs the tool, installs it globally and builds a site with it, because unit
+          tests wouldn't notice broken <span class="mono">bin</span> wiring.</p>
+        <div class="clip"><span class="h">a build</span>$ tinysite build --source . --output _site \
     --base-url https://sleepye5.github.io/demo
-tinysite: 2 documents (1 dated), 9 files -> _site in 42 ms
-  .tinysite
-  about/index.html
-  archive/index.html
-  feed.xml
-  index.html
-  posts/hello/index.html
-  style.css
-  tags/first/index.html
-  tags/index.html<span class="h" style="margin-top:10px">a source that cannot be read publishes nothing</span>$ tinysite build --source . --output _site
-tinysite: one.md: line 1: expected 'key: value' but found 'key without a colon'.
+tinysite: 2 documents (1 dated), 9 files -> _site in 42 ms<span class="h gap">a broken source publishes nothing</span>tinysite: one.md: line 1: expected 'key: value' but found 'key without a colon'.
 tinysite: two.md: line 1: 'date' must be an ISO date such as 2026-03-01 or
               2026-03-01T14:30:00Z but was 'not a date'.
 tinysite: 2 problems in the source; nothing was published.</div>
-        <div class="entry" style="margin-top:18px">
-          <a href="https://github.com/SleepyE5/tinysite">github.com/SleepyE5/tinysite →</a>
-          <a href="https://github.com/SleepyE5/tinysite/blob/main/README.md">decisions worth knowing about</a>
+        <div class="links">
+          <a class="btn" href="https://github.com/SleepyE5/tinysite">Source</a>
         </div>
       </div>
-    </div>
+    </article>
 
-    <div class="row tools reveal" id="04">
-      <div class="num">04</div>
-      <div>
-        <h3><b>Three more</b> small tools</h3>
-        <p class="meta">tests run in CI, and each README says what the tool does not do</p>
-        <div class="body">
-          <div>
-            <ul class="notes">
-              <li><a href="https://github.com/SleepyE5/uptime"><b>uptime</b></a> — an uptime monitor that
-                lives entirely in one repository: a <span class="mono">targets.yml</span>, a cron
-                workflow, and state committed back as JSON, so <span class="mono">git log</span> on that
-                file is the uptime history. When a target goes down it opens a GitHub issue. It comments on
-                a schedule instead of every five minutes, since a hundred comments overnight just gets the
-                thread muted, but it comments straight away when the failure <i>changes</i>. 26 commits,
-                110 tests. It watches three targets: this site, its own HTTP-to-HTTPS upgrade, and GitHub's
-                status API. One caveat: <b>the cron is slow.</b> GitHub didn't run it at all for the first
-                two weeks, and since 18 November it has run one to four times a day against a five-minute
-                schedule. I don't know what changed. The README says so before the table.</li>
-              <li><a href="https://github.com/SleepyE5/pr-guard"><b>pr-guard</b></a> — a GitHub Action
-                with three rules it can check: source changed with no test changed, a file over the line
-                limit, and a commit message like <span class="mono">fixed stuff</span>. It doesn't try to
-                judge whether your tests are any good, and the README says so. It's bundled into a single
-                <span class="mono">dist/index.js</span> so using it needs no install, and its only
-                dependencies are the official Actions toolkit and <span class="mono">minimatch</span>.
-                16 commits, 68 tests on Node 20, 22 and 24, and it reviews this repository's own pull
-                requests.</li>
-              <li><a href="https://github.com/SleepyE5/slidelimit"><b>slidelimit</b></a> — sliding-window
-                and token-bucket rate limiting behind one interface, with pluggable storage. Every clock
-                read goes through an injected <span class="mono">TimeProvider</span>, so boundary cases can
-                be tested exactly instead of with sleeps. 14 commits, 49 tests, concurrency tests with 256
-                gated threads, and benchmarks that were actually measured.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="clip"><span class="h">uptime, three real targets</span>$ node bin/uptime.js run --dry-run
-uptime: portfolio: UP
-uptime: http-upgrade: UP
-uptime: github-status: UP
-uptime: done: 3 up, 0 down, 0 issue(s) opened (0 adopted), 0 comment(s), 0 issue(s) closed<span class="h" style="margin-top:10px">slidelimit, the whole suite</span>Passed!  - Failed: 0, Passed: 49, Skipped: 0, Total: 49
-Time Elapsed 00:00:00.448
-
-pr-guard: tests 68 · pass 68 · fail 0</div>
-        <div class="entry" style="margin-top:18px">
-          <a href="https://github.com/SleepyE5/uptime">uptime →</a>
-          <a href="https://github.com/SleepyE5/pr-guard">pr-guard →</a>
-          <a href="https://github.com/SleepyE5/slidelimit">slidelimit →</a>
-        </div>
-      </div>
-    </div>
-    <div class="row tools reveal" id="05">
+    <article class="row" id="time-money">
       <div class="num">05</div>
       <div>
-        <h3><b>time-money</b> — a browser extension that prices things in hours of your life</h3>
-        <p class="meta">javascript · manifest v3 · zero dependencies · MIT<br><i>12 commits · 12 tests · a live demo that needs no install</i></p>
-        <div class="body">
+        <h3>time-money</h3>
+        <p class="sub">A browser extension that prices things in hours of work</p>
+        <p class="meta">JavaScript · Manifest V3 · no dependencies · MIT · 12 tests</p>
+        <div class="split">
           <div>
-            <p>The idea isn't mine and the app is small. You enter your hourly wage and a tax rate, and every
-              price on the page gets a badge showing what it costs in hours of work.
-              <span class="mono">$449</span> at <span class="mono">$20</span> an hour is 2.8 days at a
-              desk. Nobody does that conversion at a checkout, so I made the page do it.</p>
-            <p>The parsing is the hard part, because a wrong answer looks fine. <span class="mono">15% off</span>,
-              <span class="mono">version 2.1.0</span>, <span class="mono">512 GB</span>,
-              <span class="mono">rated 4.8</span>, <span class="mono">roasted 2026.11</span> and
-              <span class="mono">555-0142</span> all contain a number and none of them is a price, so a
-              currency symbol or code has to be present before anything gets a badge. The cost is that a
-              bare <span class="mono">29.99</span> in a layout that puts the <span class="mono">$</span>
-              in a sibling element is missed. <span class="mono">1,299.00</span> and
-              <span class="mono">1.299,00</span> both read as one thousand two hundred and ninety nine,
-              because the last separator wins. It's the only consistent rule without knowing the shop's
-              locale.</p>
-            <p>All of that lives in <span class="mono">core.js</span>, which has no DOM and no Chrome calls,
-              so <span class="mono">node --test</span> covers the arithmetic and the refusals and
-              <span class="mono">content.js</span> only walks the page and inserts badges. It doesn't
-              convert currencies: <span class="mono">899 kr</span> would be divided by a wage in dollars
-              and come out wrong by the exchange rate. I left that out instead of depending on a
-              third-party FX feed, and the badge keeps the original price in its tooltip so you can see
-              what went in.</p>
-            <p>The icons come from a script that writes PNG bytes with zlib, because the extension has no
-              build step and I didn't want to add one for a picture. The 16px version is drawn separately
-              instead of scaled down, since the tick marks and angled hands turn to mud at that size.</p>
+            <p>Enter your hourly wage and tax rate, and every price on the page gets a badge:
+              <span class="mono">$449</span> at <span class="mono">$20</span> an hour is 2.8 workdays.
+              The idea isn't mine. The parsing is the interesting part, because a wrong answer looks
+              fine.</p>
+            <p><span class="mono">15% off</span>, <span class="mono">version 2.1.0</span>,
+              <span class="mono">512 GB</span> and <span class="mono">555-0142</span> all contain numbers
+              and none of them is a price, so nothing gets a badge without a currency symbol or code. The
+              cost is that a bare <span class="mono">29.99</span> with the <span class="mono">$</span> in
+              a separate element gets missed. <span class="mono">1,299.00</span> and
+              <span class="mono">1.299,00</span> both read as 1299, because the last separator wins. It
+              doesn't convert currencies, so the badge keeps the original price in its tooltip.</p>
           </div>
-          <div class="plates">
-            <div class="aside">
-              <span class="h">the version that hung the tab</span>
-              Adding badges changes the page, and a <span class="mono">MutationObserver</span> watches for
-              exactly that. The first version scanned its own output in a loop and the tab froze. Three
-              things stop it now: nodes created by a sweep go into a <span class="mono">WeakSet</span> so
-              they're never scanned again; the observer's records are drained with
-              <span class="mono">takeRecords()</span> after each write, because the callback runs on a
-              microtask and a flag alone doesn't hold; and in replace mode the original price is kept on
-              the badge in <span class="mono">data-tm-src</span>, so switching modes restores the page's
-              own text instead of stacking badges.
-            </div>
-          </div>
+          <p class="note"><b>The version that hung the tab</b>Adding a badge changes the page, and a
+            <span class="mono">MutationObserver</span> watches for exactly that, so the first version kept
+            scanning its own output until the tab froze. New nodes now go into a
+            <span class="mono">WeakSet</span> and the observer's queue is drained with
+            <span class="mono">takeRecords()</span> after every write.</p>
         </div>
-        <div class="clip"><span class="h">the demo page, $20/hr over an 8-hour day</span>$449.00        2.8 workdays
+        <div class="clip"><span class="h">the demo page at $20/hr, 8-hour days</span>$449.00        2.8 workdays
 EUR 1,299.00   8.1 workdays
 899 kr         5.6 workdays
 £12.99         39 min
-$18.50         56 min
-$129.00        6h 27m<span class="h" style="margin-top:10px">what it left alone</span>15% off  ·  version 2.1.0  ·  512 GB  ·  rated 4.8  ·  2,314 readers  ·  roasted 2026.11  ·  555-0142</div>
-        <div class="entry" style="margin-top:18px">
-          <a href="https://github.com/SleepyE5/time-money">github.com/SleepyE5/time-money →</a>
-          <a href="https://sleepye5.github.io/time-money/">the demo</a>
-          <a href="https://github.com/SleepyE5/time-money/blob/main/README.md">what it does not do</a>
+$129.00        6h 27m<span class="h gap">left alone</span>15% off  ·  version 2.1.0  ·  512 GB  ·  rated 4.8  ·  roasted 2026.11  ·  555-0142</div>
+        <div class="links">
+          <a class="btn main" href="https://sleepye5.github.io/time-money/">Try the demo</a>
+          <a class="btn" href="https://github.com/SleepyE5/time-money">Source</a>
         </div>
       </div>
-    </div>
-    <div class="row tools reveal" id="06">
+    </article>
+
+    <article class="row" id="more">
       <div class="num">06</div>
       <div>
-        <h3><b>momentum-kit</b> — character movement for Unity 6, Unreal 5 and Godot 4</h3>
-        <p class="meta">c# · c++ · gdscript · zero dependencies · MIT<br><i>platformer, first person, third person and top-down · a 2D demo in the browser</i></p>
-        <div class="body">
-          <div>
-            <p>Movement has to feel right before anything else in a game is worth testing, so this is just
-              that part. Put a motor on a body, press Play, and change the numbers until it feels right
-              for your game.</p>
-            <p>The platformer motors have coyote time, jump buffering, variable jump height, apex hang,
-              air jumps, corner correction, wall slide, wall jump and a dash. They run the same fixed-step
-              simulation in all three engines, so a jump tuned in Unity behaves the same in Godot and
-              Unreal. The first person, third person and top-down motors are simpler and share one
-              small maths file per engine.</p>
-            <p>Jumps, landings, wall jumps, dashes and state changes are all events, so sound and
-              animation can hook in without touching the motor. Keyboard, mouse and gamepad work out of
-              the box, or you can turn the built-in input off and drive it from code.</p>
-          </div>
-          <div class="plates">
-            <div class="aside">
-              <span class="h">what it is not</span>
-              No art, no animation, no level. It moves a collider and tells you what happened. The 2D
-              motors exist for Unity and Godot only; Unreal gets the 3D ones. Nothing is networked, and
-              I haven't tried it with a physical gamepad yet. The README lists the rest.
-            </div>
-          </div>
-        </div>
-        <div class="clip"><span class="h">what you add to a body, per engine</span>                Unity                Unreal                          Godot
-platformer 2D   PlatformerMotor2D    -                               MomentumBody2D
-platformer 3D   PlatformerMotor3D    UMomentumComponent              MomentumBody3D
-first person    FirstPersonMotor3D   UMomentumFirstPersonComponent   MomentumFirstPersonMotor3D
-top-down 2D     TopDownMotor2D       -                               MomentumTopDownMotor2D<span class="h" style="margin-top:10px">the same fixed-step simulation underneath all three</span></div>
-        <div class="entry" style="margin-top:18px">
-          <a href="https://github.com/SleepyE5/momentum-kit">github.com/SleepyE5/momentum-kit →</a>
-          <a href="https://sleepye5.github.io/momentum-kit/">try the 2D platformer</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="small" class="reveal">
-    <h2>Smaller things</h2>
-    <div class="body">
-      <div>
-        <ul class="notes">
-          <li><a href="https://github.com/SleepyE5/photo-randomizer"><b>Photo randomizer
-            &amp; PowerPoint maker</b></a> — C# utility. Folder of photos in, shuffled deck out. I wrote it
-            after doing it by hand twice.</li>
-          <li><b>Echo Hunter</b> — Unity/C#, a sound-driven hunt. Prototype, private repo, no captures
-            worth showing you yet.</li>
-          <li><b>Anomalocaris</b> — Unity, ShaderLab and URP visuals for a deep-sea horror pitch. Where
-            I practise rendering. Private.</li>
-          <li><a href="https://github.com/SleepyE5/Level-Design-3"><b>Level Design 3</b></a> — group
-            project, three 2D platformer levels in Unity 6 on shared prefabs and UI. I built Level 2.
-            It's a work in progress and the repo is public.</li>
-          <li><b>Other level design coursework</b> — graded submissions, so they stay private. Happy to
-            walk through them in an interview.</li>
+        <h3>Three more</h3>
+        <p class="meta">tests run in CI, and each README says what the tool doesn't do</p>
+        <ul class="list">
+          <li><a href="https://github.com/SleepyE5/uptime">uptime</a>: an uptime monitor that lives in one
+            repository. A <span class="mono">targets.yml</span>, a cron workflow, and state committed back
+            as JSON, so <span class="mono">git log</span> on that file is the uptime history. It opens an
+            issue when a target goes down and comments on a schedule rather than every five minutes, but
+            straight away when the failure changes. 110 tests. The catch is GitHub's cron: it didn't run at
+            all for the first two weeks, and since 18 November it has run one to four times a day against
+            a five-minute schedule. The README says so up front.</li>
+          <li><a href="https://github.com/SleepyE5/pr-guard">pr-guard</a>: a GitHub Action with three
+            checks. Source changed but no test did, a file over the line limit, and commit messages like
+            <span class="mono">fixed stuff</span>. It's bundled into one
+            <span class="mono">dist/index.js</span> and depends only on the Actions toolkit and
+            <span class="mono">minimatch</span>. 68 tests on Node 20, 22 and 24, and it reviews its own
+            pull requests.</li>
+          <li><a href="https://github.com/SleepyE5/slidelimit">slidelimit</a>: sliding-window and
+            token-bucket rate limiting behind one interface, with pluggable storage. Every clock read goes
+            through an injected <span class="mono">TimeProvider</span>, so edge cases are tested exactly
+            instead of with sleeps. 49 tests, including concurrency tests with 256 gated threads.</li>
         </ul>
       </div>
-      <div>
-        <dl class="facts">
-          <dt>daily</dt><dd>C#, .NET 9 and 10</dd>
-          <dt>open source</dt><dd>seven repos, most with zero dependencies</dd>
-          <dt>engines</dt><dd>Unity, plus Godot and Unreal for momentum-kit</dd>
-          <dt>shaders</dt><dd>ShaderLab / URP</dd>
-          <dt>editor</dt><dd>Rider</dd>
-          <dt>releases</dt><dd>GitHub Actions</dd>
-          <dt>platforms</dt><dd>Windows, Linux, macOS</dd>
-          <dt>not here</dt><dd>player counts, star totals, tools I have not used</dd>
-        </dl>
-      </div>
-    </div>
+    </article>
   </section>
 
-  <section>
-    <h2>Upstream</h2>
+  <section id="small" aria-labelledby="other">
+    <h2 id="other">Other work</h2>
     <div class="row">
-      <div class="num">↗</div>
-      <div>
-        <p style="max-width:64ch">One merged pull request to <a href="https://github.com/Mudlet/Mudlet">Mudlet</a>:
-          <a href="https://github.com/Mudlet/Mudlet/pull/12629">Fablerift in the "All games" catalog</a>,
-          taken into their development branch on 11 November 2026. A small change, but it went through their review, and it puts Fablerift where MUD players look for
-          a game.</p>
+      <div class="num">··</div>
+      <div class="split">
+        <ul class="list">
+          <li><b>Level Design 3</b>: group project, three 2D platformer levels in Unity 6 on shared
+            prefabs and UI. I built Level 2. Still in progress, and the
+            <a href="https://github.com/SleepyE5/Level-Design-3">repo is public</a>.</li>
+          <li><b>Echo Hunter</b>: Unity and C#, a hunt driven by sound. A prototype in a private repo,
+            nothing worth capturing yet.</li>
+          <li><b>Anomalocaris</b>: ShaderLab and URP visuals for a deep-sea horror pitch in Unity. It's
+            where I practise rendering. Private.</li>
+          <li><b>Mudlet</b>: one merged pull request,
+            <a href="https://github.com/Mudlet/Mudlet/pull/12629">adding Fablerift to the "All games"
+            catalog</a>, taken into their development branch on 11 November 2026. Small, but it puts the
+            game where MUD players go looking.</li>
+          <li><a href="https://github.com/SleepyE5/photo-randomizer">Photo randomizer &amp; PowerPoint
+            maker</a>: a folder of photos in, a shuffled deck out. I wrote it after doing that by hand
+            twice.</li>
+          <li><b>Other level design coursework</b>: graded, so it stays private. Happy to walk through it
+            in an interview.</li>
+        </ul>
+        <div class="facts-box">
+          <dl class="facts">
+            <dt>daily</dt><dd>C#, .NET 9 and 10</dd>
+            <dt>engines</dt><dd>Unity; Godot and Unreal for momentum-kit</dd>
+            <dt>shaders</dt><dd>ShaderLab, URP</dd>
+            <dt>editor</dt><dd>Rider</dd>
+            <dt>releases</dt><dd>GitHub Actions</dd>
+            <dt>platforms</dt><dd>Windows, Linux, macOS</dd>
+          </dl>
+        </div>
       </div>
     </div>
   </section>
 
   <footer>
-    <div>
-      Enrico Sgiarovello · <a href="mailto:EnricoFJS@proton.me">EnricoFJS@proton.me</a> ·
-      <a href="https://github.com/SleepyE5">github.com/SleepyE5</a> ·
-      <a href="https://www.linkedin.com/in/enrico-sgiarovello/">linkedin</a> ·
-      <a href="https://discord.gg/ecq88z7H9A">discord</a> ·
-      <a href="https://play.fablerift.net/">play.fablerift.net</a>
-    </div>
-    <div style="margin-top:8px">
-      Written by hand in a single HTML file, no framework and no build step. Hosted on GitHub Pages
-      at <span class="mono">SleepyE5.github.io</span>.
-      Screenshots are real captures from the current build.
-    </div>
+    <span>Enrico Sgiarovello</span>
+    <a href="mailto:EnricoFJS@proton.me">EnricoFJS@proton.me</a>
+    <a href="https://github.com/SleepyE5">GitHub</a>
+    <a href="https://www.linkedin.com/in/enrico-sgiarovello/">LinkedIn</a>
+    <a href="https://discord.gg/ecq88z7H9A">Discord</a>
+    <a href="https://play.fablerift.net/">play.fablerift.net</a>
   </footer>
 
 </div>
 
-<div id="lightbox" role="dialog" aria-modal="true" aria-label="screenshot">
-  <!-- no src: an empty one resolves to this document and loads it as an image -->
-  <img alt="">
-  <div class="lb-bar"><span id="lb-cap"></span><span id="lb-n" class="mono"></span></div>
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot">
+  <button class="lb-btn" id="lb-close" type="button" aria-label="Close">×</button>
+  <button class="lb-btn" id="lb-prev" type="button" aria-label="Previous">‹</button>
+  <figure>
+    <img alt="">
+    <figcaption><span id="lb-cap"></span><span id="lb-n"></span></figcaption>
+  </figure>
+  <button class="lb-btn" id="lb-next" type="button" aria-label="Next">›</button>
 </div>
 
 <script>
-/* the lightbox holds every plate on the page, so the arrow keys walk the
-   set instead of forcing you back out to click the next one */
 const box = document.getElementById('lightbox'), big = box.querySelector('img');
-const shots = [...document.querySelectorAll('.plate img')];
-const capEl = document.getElementById('lb-cap'), nEl = document.getElementById('lb-n');
-let at = 0;
+const shots = [...document.querySelectorAll('.shot')];
+let at = 0, opener = null;
+
 function show(i) {
   at = (i + shots.length) % shots.length;
-  const im = shots[at];
-  /* currentSrc, not src: the picture element may have picked the webp, and
-     that is the one already sitting in the cache */
-  big.src = im.currentSrc || im.src; big.alt = im.alt;
-  capEl.textContent = im.closest('.plate').querySelector('figcaption').textContent;
-  nEl.textContent = (at + 1) + ' / ' + shots.length;
+  const img = shots[at].querySelector('img');
+  big.src = img.currentSrc || img.src;  // the webp the browser already picked
+  big.alt = img.alt;
+  document.getElementById('lb-cap').textContent = shots[at].querySelector('figcaption').textContent;
+  document.getElementById('lb-n').textContent = (at + 1) + ' / ' + shots.length;
 }
-function open(i) { show(i); box.classList.add('on'); }
-shots.forEach((im, i) => im.addEventListener('click', () => open(i)));
-box.addEventListener('click', e => { if (e.target !== big) box.classList.remove('on'); });
+function open(i) {
+  opener = document.activeElement;
+  show(i);
+  box.classList.add('on');
+  document.getElementById('lb-close').focus();
+}
+function close() {
+  box.classList.remove('on');
+  if (opener) opener.focus();
+}
+
+shots.forEach((s, i) => s.querySelector('button').addEventListener('click', () => open(i)));
+document.getElementById('lb-close').addEventListener('click', close);
+document.getElementById('lb-prev').addEventListener('click', () => show(at - 1));
+document.getElementById('lb-next').addEventListener('click', () => show(at + 1));
+box.addEventListener('click', e => { if (e.target === box) close(); });
 addEventListener('keydown', e => {
   if (!box.classList.contains('on')) return;
-  if (e.key === 'Escape') box.classList.remove('on');
-  if (e.key === 'ArrowRight') show(at + 1);
-  if (e.key === 'ArrowLeft') show(at - 1);
+  if (e.key === 'Escape') close();
+  else if (e.key === 'ArrowRight') show(at + 1);
+  else if (e.key === 'ArrowLeft') show(at - 1);
+  else if (e.key === 'Tab') {
+    // keep focus inside the dialog
+    const f = [...box.querySelectorAll('button')];
+    const i = f.indexOf(document.activeElement);
+    e.preventDefault();
+    f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+  }
 });
 
-/* Rows arrive once they are in view. If IntersectionObserver is missing, or the
-   user asked for no motion, everything is simply visible from the start. */
-document.documentElement.classList.add('js');
-const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const marks = document.querySelectorAll('.reveal');
-if (!reduce && 'IntersectionObserver' in window) {
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), {rootMargin: '0px 0px -12% 0px'});
-  marks.forEach(m => io.observe(m));
-} else marks.forEach(m => m.classList.add('in'));
-
 const bar = document.getElementById('topbar');
-addEventListener('scroll', () => bar.classList.toggle('on', scrollY > 260), {passive: true});
+addEventListener('scroll', () => bar.classList.toggle('on', scrollY > 320), {passive: true});
 
-/* the index bar marks the row you are actually reading */
-const links = {}; document.querySelectorAll('.tb-nav a').forEach(a => links[a.hash.slice(1)] = a);
-const spy = new IntersectionObserver(es => es.forEach(e => {
+const links = {};
+document.querySelectorAll('.tb-nav a').forEach(a => links[a.hash.slice(1)] = a);
+const spy = new IntersectionObserver(entries => entries.forEach(e => {
   if (!e.isIntersecting) return;
-  Object.values(links).forEach(a => a.classList.remove('cur'));
-  document.querySelectorAll('.row').forEach(r => r.classList.remove('cur'));
-  const a = links[e.target.id]; if (a) a.classList.add('cur');
-  if (e.target.classList.contains('row')) e.target.classList.add('cur');
+  document.querySelectorAll('.tb-nav a.cur, .row.cur').forEach(el => el.classList.remove('cur'));
+  if (links[e.target.id]) links[e.target.id].classList.add('cur');
+  e.target.classList.add('cur');
 }), {rootMargin: '-45% 0px -50% 0px'});
-document.querySelectorAll('.row[id], section#small').forEach(r => spy.observe(r));
+document.querySelectorAll('article.row, section#small').forEach(r => spy.observe(r));
 </script>
 </body>
 </html>
