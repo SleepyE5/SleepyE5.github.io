@@ -57,7 +57,7 @@ h2{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
 .tb-nav{display:flex;gap:16px;margin-left:auto;white-space:nowrap}
 .tb-nav a{border:0;color:var(--fg3)}
 .tb-nav a:hover,.tb-nav a.cur{color:var(--brass)}
-@media(max-width:900px){.tb-nav{display:none}.tb-in .btn{margin-left:auto}}
+@media(max-width:1060px){.tb-nav{display:none}.tb-in .btn{margin-left:auto}}
 
 .btn{display:inline-block;font:600 13px/1 var(--sans);letter-spacing:.02em;padding:11px 16px;
   border:1px solid var(--line2);color:var(--fg);white-space:nowrap}
@@ -177,6 +177,7 @@ footer a{color:var(--fg2)}
     <a href="#linkcheck">linkcheck</a>
     <a href="#tinysite">tinysite</a>
     <a href="#time-money">time-money</a>
+    <a href="#up-dashboard">up-dashboard</a>
     <a href="#more">more tools</a>
     <a href="#small">other work</a>
   </nav>
@@ -207,7 +208,8 @@ footer a{color:var(--fg2)}
       <a href="#linkcheck"><span class="n">03</span>linkcheck</a>
       <a href="#tinysite"><span class="n">04</span>tinysite</a>
       <a href="#time-money"><span class="n">05</span>time-money</a>
-      <a href="#more"><span class="n">06</span>three more tools</a>
+      <a href="#up-dashboard"><span class="n">06</span>up-dashboard</a>
+      <a href="#more"><span class="n">07</span>three more tools</a>
       <a href="#small"><span class="n">··</span>other work</a>
       <span class="upd">updated 11 dec 2026</span>
     </nav>
@@ -400,8 +402,33 @@ $129.00        6h 27m<span class="h gap">left alone</span>15% off  ·  version 2
       </div>
     </article>
 
-    <article class="row" id="more">
+    <article class="row" id="up-dashboard">
       <div class="num">06</div>
+      <div>
+        <h3>up-dashboard</h3>
+        <p class="sub">A self-hosted spending dashboard for my Up bank account</p>
+        <p class="meta">Python · FastAPI · SQLite · Chart.js · Docker</p>
+        <div class="split">
+          <div>
+            <p>It copies accounts and transactions into SQLite through the Up API, charts where the money
+              goes, and flags big purchases as they happen. I run it in an LXC on my Proxmox box. It only
+              reads from Up; the one exception is creating the webhook that delivers new transactions.</p>
+            <p>Every webhook request has its signature checked before the body is touched, and events are
+              deduplicated by id because Up retries deliveries. Transfers between your own accounts,
+              round-ups and covers aren't counted as spending twice. A subscriptions panel finds payees that
+              charge about the same amount each month and splits one payee into separate plans when the
+              amounts differ, so four Apple subscriptions show as four rows. There are per-category budgets
+              with alerts at 80% and 100%, savings goals and CSV export.</p>
+            <p>The tests run against an in-memory fake of the Up API, so they never need a real token.</p>
+          </div>
+          <figure class="shot"><button type="button" aria-label="Enlarge: up-dashboard"><picture><source type="image/webp" srcset="assets/12-up-dashboard.webp"><img src="assets/12-up-dashboard.png" alt="Spending dashboard in dark mode: 90-day total, daily spending calendar, weekly chart and category breakdown" width="1100" height="983" loading="lazy"></picture></button><figcaption>demo data from the seed command, not a real account</figcaption></figure>
+        </div>
+        <p class="meta">the repo is private for now</p>
+      </div>
+    </article>
+
+    <article class="row" id="more">
+      <div class="num">07</div>
       <div>
         <h3>Three more</h3>
         <p class="meta">tests run in CI, and each README says what the tool doesn't do</p>
@@ -437,6 +464,9 @@ $129.00        6h 27m<span class="h gap">left alone</span>15% off  ·  version 2
           <li><b>Level Design 3</b>: group project, three 2D platformer levels in Unity 6 on shared
             prefabs and UI. I built Level 2. Still in progress, and the
             <a href="https://github.com/SleepyE5/Level-Design-3">repo is public</a>.</li>
+          <li><b>DeskBridge</b>: turns an iPhone into a trackpad, keyboard and screen preview for
+            your computer, from Safari with no app to install. A Python host with local HTTPS, QR or PIN
+            pairing, clipboard and small file transfers. Work in progress and private.</li>
           <li><b>Echo Hunter</b>: Unity and C#, a hunt driven by sound. A prototype in a private repo,
             nothing worth capturing yet.</li>
           <li><b>Anomalocaris</b>: ShaderLab and URP visuals for a deep-sea horror pitch in Unity. It's
@@ -454,6 +484,7 @@ $129.00        6h 27m<span class="h gap">left alone</span>15% off  ·  version 2
         <div class="facts-box">
           <dl class="facts">
             <dt>daily</dt><dd>C#, .NET 9 and 10</dd>
+            <dt>also</dt><dd>Python, JavaScript</dd>
             <dt>engines</dt><dd>Unity; Godot and Unreal for momentum-kit</dd>
             <dt>shaders</dt><dd>ShaderLab, URP</dd>
             <dt>editor</dt><dd>Rider</dd>
