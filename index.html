@@ -57,7 +57,7 @@ h2{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
 .tb-nav{display:flex;gap:16px;margin-left:auto;white-space:nowrap}
 .tb-nav a{border:0;color:var(--fg3)}
 .tb-nav a:hover,.tb-nav a.cur{color:var(--brass)}
-@media(max-width:1140px){.tb-nav{display:none}.tb-in .btn{margin-left:auto}}
+@media(max-width:1060px){.tb-nav{display:none}.tb-in .btn{margin-left:auto}}
 
 .btn{display:inline-block;font:600 13px/1 var(--sans);letter-spacing:.02em;padding:11px 16px;
   border:1px solid var(--line2);color:var(--fg);white-space:nowrap}
@@ -177,7 +177,6 @@ footer a{color:var(--fg2)}
     <a href="#linkcheck">linkcheck</a>
     <a href="#tinysite">tinysite</a>
     <a href="#time-money">time-money</a>
-    <a href="#clean-recipe">clean-recipe</a>
     <a href="#up-dashboard">up-dashboard</a>
     <a href="#more">more tools</a>
     <a href="#small">other work</a>
@@ -209,9 +208,8 @@ footer a{color:var(--fg2)}
       <a href="#linkcheck"><span class="n">03</span>linkcheck</a>
       <a href="#tinysite"><span class="n">04</span>tinysite</a>
       <a href="#time-money"><span class="n">05</span>time-money</a>
-      <a href="#clean-recipe"><span class="n">06</span>clean-recipe</a>
-      <a href="#up-dashboard"><span class="n">07</span>up-dashboard</a>
-      <a href="#more"><span class="n">08</span>three more tools</a>
+      <a href="#up-dashboard"><span class="n">06</span>up-dashboard</a>
+      <a href="#more"><span class="n">07</span>three more tools</a>
       <a href="#small"><span class="n">··</span>other work</a>
       <span class="upd">updated 11 dec 2026</span>
     </nav>
@@ -404,42 +402,8 @@ $129.00        6h 27m<span class="h gap">left alone</span>15% off  ·  version 2
       </div>
     </article>
 
-    <article class="row" id="clean-recipe">
-      <div class="num">06</div>
-      <div>
-        <h3>clean-recipe</h3>
-        <p class="sub">A Chrome extension that pulls the recipe out of a recipe page</p>
-        <p class="meta">JavaScript · Manifest V3 · no dependencies · MIT · 32 tests</p>
-        <div class="split">
-          <div>
-            <p>Most food blogs hide the ingredients under a long story. This reads the structured data the
-              page already carries (JSON-LD first, then microdata), shows the ingredients and steps in a
-              card, and lets you change the serving count. The amounts scale, including the ones inside
-              the method.</p>
-            <p>An ingredient line isn't a sentence. <span class="mono">(375 ml)</span> is a conversion that
-              scales and <span class="mono">(finely chopped)</span> is a note that doesn't.
-              <span class="mono">400g can chickpeas</span> is a package size, so doubling it means two cans,
-              and that line is left as written. Plurals follow the number:
-              <span class="mono">1 onion</span> at 1.5× becomes <span class="mono">1½ onions</span>. In the
-              method, only a number attached to a unit is touched, so 180°C stays 180°C.</p>
-          </div>
-          <p class="note"><b>The 12px uppercase title</b>For a while the card's title came out in the
-            blog's own <span class="mono">h2</span> style. I'd written <span class="mono">font: 700 21px/1.25
-            inherit</span>, which isn't a legal shorthand, so the browser dropped the whole line and the
-            page's rule won. The card now sets those properties itself, and a test fails if it stops.</p>
-        </div>
-        <div class="clip"><span class="h">real ingredient lines, 4 servings scaled to 6</span>1.5 tbsp oil ((vegetable, canola))   ->  2¼ tbsp oil (vegetable, canola)
-2  garlic cloves (, minced)          ->  3 garlic cloves (minced)
-500g / 1lb  chicken thighs, sliced   ->  750 g / 1½ lb chicken thighs, sliced
-1.5 cups (375 ml)  chicken stock     ->  2¼ cups (563 ml) chicken stock
-2 shallots or 1 small onion          ->  3 shallots or 1½ small onions
-a pinch of chilli flakes             ->  a pinch of chilli flakes</div>
-        <p class="meta" style="margin-top:16px">the repo is private for now</p>
-      </div>
-    </article>
-
     <article class="row" id="up-dashboard">
-      <div class="num">07</div>
+      <div class="num">06</div>
       <div>
         <h3>up-dashboard</h3>
         <p class="sub">A self-hosted spending dashboard for my Up bank account</p>
@@ -464,7 +428,7 @@ a pinch of chilli flakes             ->  a pinch of chilli flakes</div>
     </article>
 
     <article class="row" id="more">
-      <div class="num">08</div>
+      <div class="num">07</div>
       <div>
         <h3>Three more</h3>
         <p class="meta">tests run in CI, and each README says what the tool doesn't do</p>
